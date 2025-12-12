@@ -60,7 +60,7 @@
                     </a>
                 </div>
             </div>
-{{-- 
+
         </div>
 
         <!-- Controls -->
@@ -68,6 +68,6 @@
         <div class="swiper-button-prev text-white!"></div>
         <div class="swiper-pagination"></div>
 
-    </div> --}}
+    </div>
 
 </section>
