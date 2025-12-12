@@ -11,7 +11,7 @@
             <h4>{{ $event['name'] ?? 'Event Card Title' }}</h4>
             
             <!-- price -->
-            <p class="text-[0.9rem] text-gray-600 mb-[10px]">
+            <p class="text-[0.9rem] text-gray-600 mb-2.5">
                 {{ $event['price'] ?? 'Mulai dari Rp 50.000' }}
             </p>
 

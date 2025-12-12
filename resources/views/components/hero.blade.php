@@ -7,7 +7,7 @@
 
 <section class="hero-banner relative w-full h-screen">
 
-    <!-- Swiper Container -->
+    <!-- Swiper -->
     <div class="swiper mySwiper w-full h-full">
 
         <div class="swiper-wrapper">
@@ -18,7 +18,6 @@
                      class="w-full h-full object-cover"
                      alt="Slide 1">
 
-                <!-- Overlay -->
                 <div class="absolute inset-0 bg-black/40"></div>
 
                 <!-- Content -->
@@ -61,14 +60,14 @@
                     </a>
                 </div>
             </div>
-
+{{-- 
         </div>
 
         <!-- Controls -->
-        <div class="swiper-button-next !text-white"></div>
-        <div class="swiper-button-prev !text-white"></div>
+        <div class="swiper-button-next text-white!"></div>
+        <div class="swiper-button-prev text-white!"></div>
         <div class="swiper-pagination"></div>
 
-    </div>
+    </div> --}}
 
 </section>
