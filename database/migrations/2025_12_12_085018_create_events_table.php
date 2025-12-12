@@ -12,7 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('events', function (Blueprint $table) {
-            $table->id();
+            $table->id('id_event'); 
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
+            $table->string('judul', 100);
+            $table->text('deskripsi');
+            $table->dateTime('tanggal_event');
+            $table->string('lokasi', 255);
+            $table->string('gambar', 255)->nullable();
             $table->timestamps();
         });
     }
