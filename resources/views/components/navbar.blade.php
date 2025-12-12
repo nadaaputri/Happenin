@@ -22,9 +22,9 @@
             <a href="#hero-banner" class="hover:text-blue-600 transition">Beranda</a>
             <a href="#hero-banner" class="hover:text-blue-600 transition">Tentang Kami</a>
             <a href="#category-menu" class="hover:text-blue-600 transition">Kategori</a>
-            <a href="#events-list" class="hover:text-blue-600 transition">Events</a>
-            <a href="#help-center" class="hover:text-blue-600 transition">Help</a>
-<a href="/login"class="px-4 py-2 rounded-md font-medium bg-blue-600 text-white hover:bg-blue-700 transition">Login</a>
+            <a href="#events-list" class="hover:text-blue-600 transition">Event</a>
+            <a href="#help-center" class="hover:text-blue-600 transition">Bantuan</a>
+<a href="/login"class="px-4 py-2 rounded-md font-medium bg-blue-600 text-white hover:bg-blue-700 transition">Masuk</a>
 
     </div>
 </header>
