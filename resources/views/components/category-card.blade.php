@@ -46,7 +46,7 @@
                     🌃
                 </div>
                 <p class="text-sm font-semibold text-gray-800 group-hover:text-red-600">
-                    Nightlife
+                    Sport
                 </p>
             </div>
         </div>
