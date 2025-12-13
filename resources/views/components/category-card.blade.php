@@ -78,12 +78,12 @@
                     🎮
                 </div>
                 <p class="text-sm font-semibold text-gray-800 group-hover:text-green-600">
-                    Gaming
+                    Game
                 </p>
             </div>
         </div>
 
-        <!-- CARD 6 -->
+        <!-- CARD 6 --> 
         <div class="group cursor-pointer">
             <div class="bg-white/20 backdrop-blur-md border border-white/30 
                         rounded-2xl p-5 flex flex-col items-center shadow-md 
