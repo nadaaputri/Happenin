@@ -4,27 +4,16 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Support\Facades\Auth;
 
 class IsAdmin
 {
-    public function handle(Request $request, Closure $next): Response
+     public function handle(Request $request, Closure $next)
     {
-        if (!$request->user()) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Unauthenticated',
-            ], 401);
+        if (Auth::check() && Auth::user()->role === 'admin') {
+            return $next($request);
         }
 
-        $user = $request->user();
-        if (!$user->role || !in_array($user->role->name, ['admin'])) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Forbidden. Admin access required.',
-            ], 403);
-        }
-
-        return $next($request);
+        return redirect('/login')->with('error', 'Kamu harus login sebagai admin untuk mengakses halaman ini');
     }
 }
