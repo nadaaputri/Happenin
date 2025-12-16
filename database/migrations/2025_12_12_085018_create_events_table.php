@@ -19,7 +19,7 @@ return new class extends Migration
             $table->text('deskripsi');
             $table->dateTime('tanggal_event');
             $table->string('lokasi', 255);
-            $table->string('gambar', 255)->nullable();
+            $table->string('gambar', 255);
             $table->timestamps();
         });
     }
