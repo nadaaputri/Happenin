@@ -14,7 +14,7 @@
                     🎁
                 </div>
                 <p class="text-sm font-semibold text-gray-800 group-hover:text-blue-600">
-                    Holiday
+                    Holidays
                 </p>
             </div>
         </div>
@@ -46,7 +46,7 @@
                     🌃
                 </div>
                 <p class="text-sm font-semibold text-gray-800 group-hover:text-red-600">
-                    Sport
+                    Nightlife
                 </p>
             </div>
         </div>
@@ -78,12 +78,12 @@
                     🎮
                 </div>
                 <p class="text-sm font-semibold text-gray-800 group-hover:text-green-600">
-                    Game
+                    Gaming
                 </p>
             </div>
         </div>
 
-        <!-- CARD 6 --> 
+        <!-- CARD 6 -->
         <div class="group cursor-pointer">
             <div class="bg-white/20 backdrop-blur-md border border-white/30 
                         rounded-2xl p-5 flex flex-col items-center shadow-md 

@@ -1,11 +1,211 @@
-@import 'tailwindcss';
+@import "tailwindcss/preflight";
+@import "tailwindcss/theme";
+@import "tailwindcss/utilities";
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+
+/* VARIABEL */
+:root {
+    --primary-color: #0d6efd;
+    --secondary-color: #6c757d; 
+    --bg-light: #ffffff;
+    --bg-page: #f8f9fa;
+    --text-dark: #333;
+    --border-color: #dee2e6;
+    --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-page);
+    color: var(--text-dark);
+    margin: 0;
+    line-height: 1.5;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+.container {
+    width: 95%;
+    max-width: 1400px; 
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* ------------------  KOMPONEN NAVBAR ------------------ */
+.header {
+    background-color: var(--bg-light);
+    padding: 15px 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-decoration: none;
+}
+.btn-help {
+    background-color: var(--primary-color); 
+    color: white;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* ------------------  HERO & KATEGORI ------------------ */
+.hero-banner {
+    position: relative;
+    height: 400px; 
+    background-color: #eee; 
+    border-radius: 8px;
+    margin-top: 20px;
+    margin-bottom: 40px;
+    overflow: hidden;
+}
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 45%; 
+    transform: translateY(-50%);
+    color: white;
+    z-index: 10;
+    text-align: left;
+}
+
+.hero-content h2 {
+    font-size: 3rem;
+    font-weight: 900;
+    color: white;
+}
+
+.cta-button {
+    background-color: #ffe81a; 
+    color: var(--text-dark);
+    padding: 12px 25px;
+    font-weight: bold;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 15px;
+}
+
+/* KATEGORI ICON MENU */
+.category-menu {
+    display: flex;
+    justify-content: space-around;
+    padding: 0;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.category-item {
+    text-align: center;
+    color: var(--text-dark);
+    padding: 10px;
+    text-decoration: none;
+}
+
+.category-icon-circle {
+    width: 60px;
+    height: 60px;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    margin: 0 auto 8px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+}
+
+.category-item:hover .category-icon-circle {
+    border-color: var(--primary-color);
+}
+
+.category-name {
+    font-size: 0.9rem;
+    padding-bottom: 5px;
+}
+.category-item.active .category-name {
+    border-bottom: 2px solid var(--primary-color);
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+
+/* ------------------  CARD EVENT ------------------ */
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.event-card {
+    background-color: var(--bg-light);
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+.event-card-image {
+    width: 100%;
+    height: 150px;
+    background-color: #ccc; 
+    display: block;
+    object-fit: cover;
+}
+
+.event-info {
+    padding: 15px;
+}
+
+.event-date {
+    font-size: 0.9rem;
+    color: #dc3545; 
+    font-weight: 600;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+/* ------------------  FORMULIR ------------------ */
+.form-container {
+    max-width: 600px;
+    margin: 40px auto;
+    background-color: var(--bg-light);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    box-sizing: border-box; 
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
 }

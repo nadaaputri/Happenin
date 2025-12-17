@@ -19,12 +19,15 @@
 
         <!-- NAV MENU -->
         <nav class="flex items-center gap-6 text-sm">
-            <a href="#hero-banner" class="hover:text-blue-600 transition">Beranda</a>
-            <a href="#hero-banner" class="hover:text-blue-600 transition">Tentang Kami</a>
-            <a href="#category-menu" class="hover:text-blue-600 transition">Kategori</a>
-            <a href="#events-list" class="hover:text-blue-600 transition">Event</a>
-            <a href="#help-center" class="hover:text-blue-600 transition">Bantuan</a>
-<a href="/login"class="px-4 py-2 rounded-md font-medium bg-blue-600 text-white hover:bg-blue-700 transition">Masuk</a>
+            <a href="{{ route('home') }}#hero-banner" class="hover:text-blue-600">Beranda</a>
+            <a href="{{ route('home') }}#about" class="hover:text-blue-600">Tentang Kami</a>
+            <a href="{{ route('home') }}#category-menu" class="hover:text-blue-600">Kategori</a>
+            <a href="{{ route('home') }}#events-list" class="hover:text-blue-600">Events</a>
+            <a href="{{ route('home') }}#help-center" class="hover:text-blue-600">Help</a>
+        
+            <a href="/login" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">Login</a>
+        </nav>
+        
 
     </div>
 </header>
