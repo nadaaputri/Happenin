@@ -30,7 +30,7 @@
                 <option>Music</option>
                 <option>Art</option>
                 <option>Nightlife</option>
-                <option>Gaming</option>
+                <option>Gaming</option> 
                 <option>Culinary</option>
             </select>
         </div>
