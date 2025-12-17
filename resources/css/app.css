@@ -2,9 +2,9 @@
 @import "tailwindcss/theme";
 @import "tailwindcss/utilities";
 
-/* --- CSS custom kamu di bawah ini --- */
 
-/* VARIABEL DAN FONDASI */
+
+/* VARIABEL */
 :root {
     --primary-color: #0d6efd;
     --secondary-color: #6c757d; 
@@ -38,7 +38,7 @@ html {
     padding: 0 15px;
 }
 
-/* ------------------ 2. KOMPONEN NAVBAR ------------------ */
+/* ------------------  KOMPONEN NAVBAR ------------------ */
 .header {
     background-color: var(--bg-light);
     padding: 15px 0;
@@ -60,7 +60,7 @@ html {
     font-weight: bold;
 }
 
-/* ------------------ 3. HERO & KATEGORI ------------------ */
+/* ------------------  HERO & KATEGORI ------------------ */
 .hero-banner {
     position: relative;
     height: 400px; 
@@ -88,7 +88,7 @@ html {
 }
 
 .cta-button {
-    background-color: #ffe81a; /* Kuning/Hijau Muda Eventbrite */
+    background-color: #ffe81a; 
     color: var(--text-dark);
     padding: 12px 25px;
     font-weight: bold;
@@ -142,7 +142,7 @@ html {
 }
 
 
-/* ------------------ 4. KARTU EVENT ------------------ */
+/* ------------------  CARD EVENT ------------------ */
 .event-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -178,7 +178,7 @@ html {
     text-transform: uppercase;
 }
 
-/* ------------------ 5. FORMULIR ------------------ */
+/* ------------------  FORMULIR ------------------ */
 .form-container {
     max-width: 600px;
     margin: 40px auto;
