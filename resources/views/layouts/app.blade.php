@@ -18,7 +18,7 @@
         @yield('content')
     </main>
 
-    {{-- MEMANGGIL FOOTER --}}
+    {{-- Memanggil Footer --}}
     @include('components.footer')
 
     @yield('scripts')
