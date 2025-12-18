@@ -11,7 +11,7 @@
 </head>
 <body>
 
-    {{-- MEMANGGIL NAVBAR --}}
+    {{-- Memamnggil Navbar --}}
     @include('components.navbar')
 
     <main>
@@ -27,7 +27,7 @@
             loop: true,
             autoplay: {
                 delay: 3500,
-                disableOnInteraction: false,
+                disableOnInteraction: false, 
             },
             pagination: {
                 el: ".swiper-pagination",
