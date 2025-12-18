@@ -25,9 +25,8 @@
             <a href="{{ route('home') }}#events-list" class="hover:text-blue-600">Events</a>
             <a href="{{ route('home') }}#help-center" class="hover:text-blue-600">Help</a>
         
-            <a href="/login" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">Login</a>
-        </nav>
-        
+           <a href="/login" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">Login</a>
 
+        </nav>
     </div>
 </header>

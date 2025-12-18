@@ -7,10 +7,7 @@ use App\Http\Controllers\User\EventController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
 
 
-// routes/web.php
 
-// Route untuk Halaman Awal/Landing Page
-Route::view('/', 'landing.index');
 
 
 // Route lainnya (Create Event)
@@ -21,10 +18,6 @@ Route::get('/', function () {
     return view('landing.index');
 })->name('home');
 
-// Route bagian AUTH
-Route::view('/login', 'auth.login');
-Route::view('/register', 'auth.register');
-
 
 // Route bagian CRUD 
 Route::view('/events', 'events.index');
@@ -33,20 +26,16 @@ Route::view('/events/1/edit', 'events.edit');
 
 
 //mengembalikan view login dan register
-Route::get('/login', function () {
-    return view('login');
-})->name('login');
+Route::get('/login', [LoginController::class, 'showLoginForm'])
+    ->name('login');
 
-Route::get('/register', function () {
-    return view('register');
-})->name('register');
+Route::get('/register', [RegisterController::class, 'showRegistrationForm'])
+    ->name('register');
 
 //mengembalikan post login dan register
 Route::post('/login', [App\Http\Controllers\Auth\LoginController::class, 'login'])->name('login.post');
-
 Route::post('/register', [App\Http\Controllers\Auth\RegisterController::class, 'register'])->name('register.post');
-
-Route::get('/logout', [App\Http\Controllers\Auth\LoginController::class, 'logout'])->name('logout')->middleware('auth');
+Route::post('/logout', [App\Http\Controllers\Auth\LoginController::class, 'logout'])->name('logout')->middleware('auth');
 
 //mengembalikan view dashboard yg hanya bisa diakses admin
 Route::get('/dashboard', function () {
