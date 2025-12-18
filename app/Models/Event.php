@@ -12,8 +12,19 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Event extends Model
 {
     use HasFactory;
+
+    protected $fillable = [
+        'user_id',
+        'category_id',
+        'judul',
+        'deskripsi',
+        'tanggal_event',
+        'lokasi',
+        'gambar',
+    ];
     protected $guarded = ['id'];
     protected $with = ['category', 'author'];
+
     
     public function category()
     {

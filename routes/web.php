@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\User\EventController;
+use App\Http\Controllers\Admin\EventController as AdminEventController;
 
 
 Route::get('/', function () {
@@ -29,6 +31,23 @@ Route::get('/logout', [App\Http\Controllers\Auth\LoginController::class, 'logout
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'isAdmin'])->name('dashboard');
+
+//route untuk public
+Route::get('/category/{slug}', [App\Http\Controllers\User\EventController::class, 'byCategory']);
+Route::get('/event/{id}', [App\Http\Controllers\User\EventController::class, 'show']);
+
+//route untuk admin
+Route::middleware(['auth', 'isAdmin'])->prefix('dashboard')->group(function () {
+
+    Route::get('/events', [App\Http\Controllers\Admin\EventController::class, 'index']);
+    Route::get('/events/create', [App\Http\Controllers\Admin\EventController::class, 'create']);
+    Route::post('/events', [App\Http\Controllers\Admin\EventController::class, 'store']);
+    Route::get('/events/{id}/edit', [App\Http\Controllers\Admin\EventController::class, 'edit']);
+    Route::put('/events/{id}', [App\Http\Controllers\Admin\EventController::class, 'update']);
+    Route::delete('/events/{id}', [App\Http\Controllers\Admin\EventController::class, 'destroy']);
+
+});
+
 
 
 
