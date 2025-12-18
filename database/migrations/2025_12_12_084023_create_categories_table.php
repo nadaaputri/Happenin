@@ -11,10 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
+        
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
             $table->string('nama', 100);
             $table->string('slug', 150)->unique();
+            $table->string('ikon');
+            $table->string('warna');
             $table->timestamps();
         });
     }

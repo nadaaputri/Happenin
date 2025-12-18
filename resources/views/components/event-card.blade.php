@@ -5,19 +5,19 @@
         
         <div class="event-info">
             <div class="event-date">
-                {{ $event['tanggal_event'] ?? 'Sen, 15 Jan • 19:00 WIB' }}
+                {{ $event['date'] ?? 'Sen, 15 Jan • 19:00 WIB' }}
             </div>
             
-            <h4>{{ $event['judul'] ?? 'Event Card Title' }}</h4>
+            <h4>{{ $event['name'] ?? 'Event Card Title' }}</h4>
             
             <!-- price -->
-            <!--<p class="text-[0.9rem] text-gray-600 mb-2.5">
+            <p class="text-[0.9rem] text-gray-600 mb-2.5">
                 {{ $event['price'] ?? 'Mulai dari Rp 50.000' }}
-            </p> -->
+            </p>
 
             <!-- location -->
             <p class="text-[0.85rem] text-gray-500">
-                {{ $event['lokasi'] ?? 'Lokasi Event' }}
+                {{ $event['location'] ?? 'Lokasi Event' }}
             </p>
             
             <div class="card-actions mt-2">
