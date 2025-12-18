@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-EVENT | @yield('title', 'Beranda')</title>
+    
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    
+    @yield('styles') 
+</head>
+<body>
+
+    {{-- MEMANGGIL NAVBAR --}}
+    @include('components.navbar')
+
+    <main>
+        @yield('content')
+    </main>
+
+    {{-- MEMANGGIL FOOTER --}}
+    @include('components.footer')
+
+    @yield('scripts')
+    <script>
+        var swiper = new Swiper(".mySwiper", {
+            loop: true,
+            autoplay: {
+                delay: 3500,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+        });
+    </script>
+    
+
+</body>
+</html>
