@@ -55,14 +55,8 @@ Route::get('/event/{id}', [App\Http\Controllers\User\EventController::class, 'sh
 
 //route untuk admin
 Route::middleware(['auth', 'isAdmin'])->prefix('dashboard')->group(function () {
-
+    // View-only route untuk events
     Route::get('/events', [App\Http\Controllers\Admin\EventController::class, 'index']);
-    Route::get('/events/create', [App\Http\Controllers\Admin\EventController::class, 'create']);
-    Route::post('/events', [App\Http\Controllers\Admin\EventController::class, 'store']);
-    Route::get('/events/{id}/edit', [App\Http\Controllers\Admin\EventController::class, 'edit']);
-    Route::put('/events/{id}', [App\Http\Controllers\Admin\EventController::class, 'update']);
-    Route::delete('/events/{id}', [App\Http\Controllers\Admin\EventController::class, 'destroy']);
-
 });
 
 
