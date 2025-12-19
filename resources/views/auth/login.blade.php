@@ -13,7 +13,7 @@
         {{-- Pemanggil Alert --}}
         @include('components.auth-alert')
 
-        <form action="#" method="POST" class="space-y-5">
+        <form method="POST" action="{{ route('login.post') }}" class="space-y-5">
             @csrf
 
             {{-- Email --}}
@@ -21,6 +21,7 @@
                 <label class="block mb-1 text-gray-700">Email</label>
                 <input type="email"
                        placeholder="email@example.com"
+                       name="email"
                        class="w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-indigo-500 outline-none">
             </div>
 
@@ -29,6 +30,7 @@
                 <label class="block mb-1 text-gray-700">Password</label>
                 <input type="password"
                        placeholder="••••••••"
+                       name="password"
                        class="w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-indigo-500 outline-none">
             </div>
 

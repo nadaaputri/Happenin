@@ -13,7 +13,7 @@
         {{-- ALERT --}}
         @include('components.auth-alert')
 
-        <form action="#" method="POST" class="space-y-5">
+        <form method="POST" action="{{ route('register.post') }}" class="space-y-5">
             @csrf
 
             {{-- NAMA --}}
@@ -21,6 +21,7 @@
                 <label class="block mb-1 text-gray-700">Nama</label>
                 <input type="text"
                        placeholder="Nama lengkap"
+                       name="nama"
                        class="w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-indigo-500 outline-none">
             </div>
 
@@ -29,6 +30,7 @@
                 <label class="block mb-1 text-gray-700">Email</label>
                 <input type="email"
                        placeholder="email@example.com"
+                       name="email"
                        class="w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-indigo-500 outline-none">
             </div>
 
@@ -37,6 +39,7 @@
                 <label class="block mb-1 text-gray-700">Password</label>
                 <input type="password"
                        placeholder="••••••••"
+                       name="password"
                        class="w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-indigo-500 outline-none">
             </div>
 
@@ -45,6 +48,7 @@
                 <label class="block mb-1 text-gray-700">Confirm Password</label>
                 <input type="password"
                        placeholder="••••••••"
+                       name="password_confirmation"
                        class="w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-indigo-500 outline-none">
             </div>
 
