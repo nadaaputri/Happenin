@@ -13,8 +13,8 @@ class EventController extends Controller
 {
     public function index()
     {
-        $events = Event::with('category', 'user')->latest()->paginate(6);
-        return view('landing', compact('events'));
+        $events = Event::with('category', 'user')->latest()->paginate(10);
+        return view('admin.events.index', compact('events'));
     }
 
     public function create()
