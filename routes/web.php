@@ -50,6 +50,8 @@ Route::get('/event/{id}', [App\Http\Controllers\User\EventController::class, 'sh
 Route::middleware(['auth', 'isAdmin'])->prefix('dashboard')->group(function () {
 
     Route::get('/events', [App\Http\Controllers\Admin\EventController::class, 'index']);
+    Route::get('/events/download-pdf', [App\Http\Controllers\Admin\EventController::class, 'downloadPdf'])
+    ->name('admin.events.download-pdf');
     Route::get('/events/create', [App\Http\Controllers\Admin\EventController::class, 'create']);
     Route::post('/events', [App\Http\Controllers\Admin\EventController::class, 'store']);
     Route::get('/events/{id}/edit', [App\Http\Controllers\Admin\EventController::class, 'edit']);

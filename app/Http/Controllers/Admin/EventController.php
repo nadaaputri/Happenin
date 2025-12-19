@@ -7,6 +7,7 @@ use App\Models\Event;
 use App\Models\Category;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class EventController extends Controller
 {
@@ -104,6 +105,17 @@ class EventController extends Controller
 
         $event->delete();
         return redirect('/dashboard/events')->with('success', 'Event berhasil dihapus');
+    }
+
+    public function downloadPdf()
+    {
+        $events = Event::with('category')->get();
+
+        $pdf = Pdf::loadView('events.events-report', compact('events'));
+        $pdf->setPaper('a4', 'landscape');
+        $fileName = 'laporan-events-' . date('Y-m-d') . '.pdf';
+
+        return $pdf->download($fileName);
     }
 
 }
