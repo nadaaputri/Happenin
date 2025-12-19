@@ -11,8 +11,7 @@
         {{-- ABOUT SECTION --}}
         @include('components.about')
 
-        @include('components.category-card')
-
+        @include('components.category-card', ['categories' => $categories])
 
         {{-- 3. EVENT POPULER --}}
         <section id="events-list" class="mb-[50px]">

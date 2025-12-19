@@ -7,17 +7,10 @@ use App\Http\Controllers\User\EventController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
 
 
-
-
-
 // Route lainnya (Create Event)
 Route::view('/events/create', 'events.create');
 
-
-Route::get('/', function () {
-    return view('landing.index');
-})->name('home');
-
+Route::get('/', [EventController::class, 'landing'])->name('home');
 
 // Route bagian CRUD 
 Route::view('/events', 'events.index');
@@ -43,7 +36,8 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'isAdmin'])->name('dashboard');
 
 //route untuk public
-Route::get('/category/{slug}', [App\Http\Controllers\User\EventController::class, 'byCategory']);
+Route::get('/category/{slug}', [EventController::class, 'byCategory'])
+    ->name('events.byCategory');
 Route::get('/event/{id}', [App\Http\Controllers\User\EventController::class, 'show']);
 
 //route untuk admin

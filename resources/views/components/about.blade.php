@@ -19,4 +19,6 @@
         class="inline-block px-6 py-3bg-indigo-600 hover:bg-indigo-700text-white text-lg rounded-xl transition">
         Pelajari Lebih Lanjut
     </a>
+    </div>
+    </div>
 </div>
