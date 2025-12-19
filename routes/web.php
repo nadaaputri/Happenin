@@ -38,9 +38,16 @@ Route::post('/register', [App\Http\Controllers\Auth\RegisterController::class, '
 Route::post('/logout', [App\Http\Controllers\Auth\LoginController::class, 'logout'])->name('logout')->middleware('auth');
 
 //mengembalikan view dashboard yg hanya bisa diakses admin
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'isAdmin'])->name('dashboard');
+Route::middleware(['auth', 'isAdmin'])->group(function () {
+    Route::get('/dashboard', function () {
+        $events = App\Models\Event::with('category')->latest()->paginate(10);
+        return view('dashboard', compact('events'));
+    })->name('dashboard');
+
+    // Route export PDF
+    Route::get('/dashboard/export-pdf', [App\Http\Controllers\Admin\DashboardController::class, 'exportPDF'])
+        ->name('dashboard.export-pdf');
+});
 
 //route untuk public
 Route::get('/category/{slug}', [App\Http\Controllers\User\EventController::class, 'byCategory']);
