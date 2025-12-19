@@ -43,10 +43,6 @@ Route::middleware(['auth', 'isAdmin'])->group(function () {
         $events = App\Models\Event::with('category')->latest()->paginate(10);
         return view('dashboard', compact('events'));
     })->name('dashboard');
-
-    // Route export PDF
-    Route::get('/dashboard/export-pdf', [App\Http\Controllers\Admin\DashboardController::class, 'exportPDF'])
-        ->name('dashboard.export-pdf');
 });
 
 //route untuk public
