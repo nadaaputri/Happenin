@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.dashboardLayout')
 
 @section('title', 'Daftar Event')
 
@@ -10,6 +10,12 @@
             {{ session('success') }}
         </div>
     @endif
+    <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+        <h1 class="text-2xl font-bold text-gray-800 mb-2">
+            Selamat Datang, {{ Auth::user()->nama }}!
+        </h1>
+        <p class="text-gray-600">Kelola daftar event dari dashboard admin ini.</p>
+    </div>
 
     <div class="flex justify-between items-center mb-6">
         <h1 class="text-2xl font-bold">Daftar Event</h1>
@@ -23,7 +29,9 @@
         <table class="w-full text-sm">
             <thead class="bg-gray-100">
                 <tr>
+                    <th class="p-3 text-left">Gambar</th>
                     <th class="p-3 text-left">Judul</th>
+                    <th class="p-3">Deskripsi</th>
                     <th class="p-3">Kategori</th>
                     <th class="p-3">Tanggal</th>
                     <th class="p-3">Lokasi</th>
@@ -34,7 +42,11 @@
 
                 {{-- CONTOH DATA (DUMMY) --}}
                 <tr class="border-t">
+                    <td class="p-3">
+                        <img src="/img/Hero.jpg" alt="Event Image" class="w-16 h-16 object-cover rounded">
+                    </td>
                     <td class="p-3">Konser Indie Night</td>
+                    <td class="p-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi eligendi soluta nisi est dolorem tempore, amet iste minus labore autem aspernatur veritatis at pariatur veniam totam nemo. Impedit, aspernatur adipisci?</td>
                     <td class="p-3 text-center">Music</td>
                     <td class="p-3 text-center">20 Jan 2025</td>
                     <td class="p-3 text-center">Bandung</td>

@@ -39,22 +39,22 @@ Route::post('/logout', [App\Http\Controllers\Auth\LoginController::class, 'logou
 
 //mengembalikan view dashboard yg hanya bisa diakses admin
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    return view('events.index');
 })->middleware(['auth', 'isAdmin'])->name('dashboard');
 
 //route untuk public
-Route::get('/category/{slug}', [App\Http\Controllers\User\EventController::class, 'byCategory']);
-Route::get('/event/{id}', [App\Http\Controllers\User\EventController::class, 'show']);
+//Route::get('/category/{slug}', [App\Http\Controllers\User\EventController::class, 'byCategory']);
+Route::get('/event/{id}', [App\Http\Controllers\User\EventController::class, 'landing']);
 
 //route untuk admin
 Route::middleware(['auth', 'isAdmin'])->prefix('dashboard')->group(function () {
 
-    Route::get('/events', [App\Http\Controllers\Admin\EventController::class, 'index']);
-    Route::get('/events/create', [App\Http\Controllers\Admin\EventController::class, 'create']);
-    Route::post('/events', [App\Http\Controllers\Admin\EventController::class, 'store']);
-    Route::get('/events/{id}/edit', [App\Http\Controllers\Admin\EventController::class, 'edit']);
-    Route::put('/events/{id}', [App\Http\Controllers\Admin\EventController::class, 'update']);
-    Route::delete('/events/{id}', [App\Http\Controllers\Admin\EventController::class, 'destroy']);
+  Route::get('/events', [AdminEventController::class, 'index']);
+    //Route::get('/events/create', [App\Http\Controllers\Admin\EventController::class, 'create']);
+    //Route::post('/events', [App\Http\Controllers\Admin\EventController::class, 'store']);
+    //Route::get('/events/{id}/edit', [App\Http\Controllers\Admin\EventController::class, 'edit']);
+   // Route::put('/events/{id}', [App\Http\Controllers\Admin\EventController::class, 'update']);
+    //Route::delete('/events/{id}', [App\Http\Controllers\Admin\EventController::class, 'destroy']);
 
 });
 

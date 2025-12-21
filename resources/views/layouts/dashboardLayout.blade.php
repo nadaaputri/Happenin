@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-EVENT | @yield('title', 'Dashboard')</title>
+    
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    
+    @yield('styles') 
+</head>
+<body>
+            <div class="h-16 flex items-center justify-center bg-indigo-950">
+                <h1 class="text-2xl font-bold">E-EVENT Admin</h1>
+            </div>
+        
+            <nav class="fixed top-0 left-0 w-full bg-indigo-950 text-white shadow-md z-50 h-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
+            
+                <div class="flex items-center">
+                    <h1 class="text-xl font-bold tracking-wider">E-EVENT Admin</h1>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <a href="{{ route('dashboard') }}" 
+                    class="flex items-center px-3 py-2 rounded-md text-sm font-medium transition duration-150 ease-in-out
+                    {{ request()->routeIs('dashboard') ? 'bg-indigo-800 text-white' : 'text-indigo-200 hover:text-white hover:bg-indigo-900' }}">
+                        Dashboard
+                    </a>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit"
+                                class="flex items-center px-4 py-2 rounded-md bg-red-600 hover:bg-red-700 text-white text-sm font-medium transition duration-150 shadow-sm">
+                            Logout
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+
+    <main>
+        @yield('content')
+    </main>
+
+    {{-- Memanggil Footer --}}
+    @include('components.footer')
+
+    @yield('scripts')
+    <script>
+        var swiper = new Swiper(".mySwiper", {
+            loop: true,
+            autoplay: {
+                delay: 3500,
+                disableOnInteraction: false, 
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+        });
+    </script>
+    
+
+</body>
+</html>
