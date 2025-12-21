@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Event;
 use App\Models\Category;
@@ -12,14 +13,14 @@ class EventController extends Controller
 {
     public function index()
     {
-        $events = Event::with('category', 'user')->latest()->paginate(6);
-        return view('landing', compact('events'));
+        $events = Event::with('category', 'user')->latest()->paginate(9);
+        return view('dashboard.index', compact('events'));
     }
 
     public function create()
     {
         $categories = Category::all();
-        return view('events.create', compact('categories'));
+        return view('dashboard.create', compact('categories'));
     }
 
     public function store(Request $request)
@@ -56,7 +57,7 @@ class EventController extends Controller
     {
         $event = Event::findOrFail($id);
         $categories = Category::all();
-        return view('events.edit', compact('event', 'categories'));
+        return view('dashboard.edit', compact('event', 'categories'));
     }
 
     public function update(Request $request, $id)

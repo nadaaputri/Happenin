@@ -13,7 +13,7 @@
 
     <div class="flex justify-between items-center mb-6">
         <h1 class="text-2xl font-bold">Daftar Event</h1>
-        <a href="/events/create"
+        <a href="/dashboard/create"
            class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
             + Tambah Event
         </a>
@@ -31,28 +31,42 @@
                 </tr>
             </thead>
             <tbody>
+@forelse ($events as $event)
+<tr class="border-t">
+    <td class="p-3">{{ $event->judul }}</td>
+    <td class="p-3 text-center">{{ $event->category->name }}</td>
+    <td class="p-3 text-center">{{ $event->tanggal_event }}</td>
+    <td class="p-3 text-center">{{ $event->lokasi }}</td>
+    <td class="p-3 text-center space-x-2">
 
-                {{-- CONTOH DATA (DUMMY) --}}
-                <tr class="border-t">
-                    <td class="p-3">Konser Indie Night</td>
-                    <td class="p-3 text-center">Music</td>
-                    <td class="p-3 text-center">20 Jan 2025</td>
-                    <td class="p-3 text-center">Bandung</td>
-                    <td class="p-3 text-center space-x-2">
-                        <a href="/events/1/edit"
-                           class="text-blue-600 hover:underline">
-                           Edit
-                        </a>
+        <a href="{{ route('dashboard.edit', $event->id) }}"
+           class="text-blue-600 hover:underline">
+           Edit
+        </a>
 
-                        <button
-                          onclick="confirmDelete()"
-                          class="text-red-600 hover:underline">
-                          Delete
-                        </button>
-                    </td>
-                </tr>
+        <form action="{{ route('dashboard.destroy', $event->id) }}"
+              method="POST"
+              class="inline">
+            @csrf
+            @method('DELETE')
 
-            </tbody>
+            <button onclick="return confirm('Yakin ingin menghapus?')"
+                    class="text-red-600 hover:underline">
+                Delete
+            </button>
+        </form>
+
+    </td>
+</tr>
+@empty
+<tr class="border-t">
+    <td colspan="5" class="p-3 text-center text-gray-500">
+        Belum ada event
+    </td>
+</tr>
+@endforelse
+</tbody>
+
         </table>
     </div>
 </div>

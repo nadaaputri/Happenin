@@ -7,16 +7,8 @@ use App\Http\Controllers\User\EventController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
 
 
-// Route lainnya (Create Event)
-Route::view('/events/create', 'events.create');
-
+// Route Homepage (Landing Page)
 Route::get('/', [EventController::class, 'landing'])->name('home');
-
-// Route bagian CRUD 
-Route::view('/events', 'events.index');
-Route::view('/events/create', 'events.create');
-Route::view('/events/1/edit', 'events.edit');
-
 
 //mengembalikan view login dan register
 Route::get('/login', [LoginController::class, 'showLoginForm'])
@@ -30,27 +22,24 @@ Route::post('/login', [App\Http\Controllers\Auth\LoginController::class, 'login'
 Route::post('/register', [App\Http\Controllers\Auth\RegisterController::class, 'register'])->name('register.post');
 Route::post('/logout', [App\Http\Controllers\Auth\LoginController::class, 'logout'])->name('logout')->middleware('auth');
 
-//mengembalikan view dashboard yg hanya bisa diakses admin
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'isAdmin'])->name('dashboard');
-
 //route untuk public
 Route::get('/category/{slug}', [EventController::class, 'byCategory'])
     ->name('events.byCategory');
 Route::get('/event/{id}', [App\Http\Controllers\User\EventController::class, 'show']);
 
-//route untuk admin
-Route::middleware(['auth', 'isAdmin'])->prefix('dashboard')->group(function () {
+Route::middleware(['auth', 'isAdmin'])
+    ->prefix('dashboard')
+    ->name('dashboard.')
+    ->group(function () {
 
-    Route::get('/events', [App\Http\Controllers\Admin\EventController::class, 'index']);
-    Route::get('/events/create', [App\Http\Controllers\Admin\EventController::class, 'create']);
-    Route::post('/events', [App\Http\Controllers\Admin\EventController::class, 'store']);
-    Route::get('/events/{id}/edit', [App\Http\Controllers\Admin\EventController::class, 'edit']);
-    Route::put('/events/{id}', [App\Http\Controllers\Admin\EventController::class, 'update']);
-    Route::delete('/events/{id}', [App\Http\Controllers\Admin\EventController::class, 'destroy']);
-
+        Route::get('/', [AdminEventController::class, 'index'])->name('index');
+        Route::get('/create', [AdminEventController::class, 'create'])->name('create');
+        Route::post('/', [AdminEventController::class, 'store'])->name('store');
+        Route::get('/{id}/edit', [AdminEventController::class, 'edit'])->name('edit');
+        Route::put('/{id}', [AdminEventController::class, 'update'])->name('update');
+        Route::delete('/{id}', [AdminEventController::class, 'destroy'])->name('destroy');
 });
+
 
 
 
