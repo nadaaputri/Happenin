@@ -23,8 +23,54 @@
             <a href="{{ route('home') }}#events-list" class="hover:text-blue-600">Events</a>
             <a href="{{ route('home') }}#help-center" class="hover:text-blue-600">Help</a>
         
-           <a href="/login" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">Login</a>
+           <!-- <a href="/login" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">Login</a> -->
+            @guest
+                <a href="{{ route('login') }}"
+                class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
+                    Login
+                </a>
+            @endguest
 
+            @auth
+                <div class="relative" x-data="{ open: false }">
+                    <!-- AVATAR -->
+                    <button @click="open = !open"
+                        class="flex items-center gap-2 focus:outline-none">
+                        <img
+                            src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->nama) }}"
+                            class="w-9 h-9 rounded-full border"
+                        >
+                    </button>
+
+
+                    <!-- DROPDOWN -->
+                    <div x-show="open"
+                    @click.outside="open = false"
+                    x-transition
+                    class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg z-50">
+
+                        <div class="px-4 py-3 border-b">
+                            <p class="text-sm font-semibold">{{ auth()->user()->nama }}</p>
+                            <p class="text-xs text-gray-500">{{ auth()->user()->email }}</p>
+                        </div>
+
+                        @if(auth()->user()->role === 'admin')
+                            <a href="/dashboard"
+                            class="block px-4 py-2 text-sm hover:bg-gray-100">
+                                Dashboard
+                            </a>
+                        @endif
+
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+                            <button type="submit"
+                                    class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100">
+                                Logout
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            @endauth
         </nav>
     </div>
 </header>

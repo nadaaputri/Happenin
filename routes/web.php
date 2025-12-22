@@ -54,7 +54,7 @@ Route::middleware(['auth', 'isAdmin'])->prefix('dashboard')->group(function () {
     Route::get('/events/{id}/edit', [App\Http\Controllers\Admin\EventController::class, 'edit']);
     Route::put('/events/{id}', [App\Http\Controllers\Admin\EventController::class, 'update']);
     Route::delete('/events/{id}', [App\Http\Controllers\Admin\EventController::class, 'destroy']);
-
+});
 // Halaman depan & list event
 Route::get('/', [EventController::class, 'index'])->name('home');
 
