@@ -1,4 +1,4 @@
-<div class="w-full bg-white py-20 px-6">
+<div id="about" class="w-full bg-white py-20 px-6">
     <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
         
     {{-- LEFT TEXT --}}
@@ -16,7 +16,9 @@
         </p>
         
         <a href="#"
-        class="inline-block px-6 py-3bg-indigo-600 hover:bg-indigo-700text-white text-lg rounded-xl transition">
+        class="inline-block px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-lg rounded-xl transition">
         Pelajari Lebih Lanjut
     </a>
+    </div>
+    </div>
 </div>

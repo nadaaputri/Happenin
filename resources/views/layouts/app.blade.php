@@ -14,7 +14,7 @@
     {{-- Memamnggil Navbar --}}
     @include('components.navbar')
 
-    <main>
+    <main class="pt-24">
         @yield('content')
     </main>
 
