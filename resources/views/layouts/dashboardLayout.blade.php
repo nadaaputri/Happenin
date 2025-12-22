@@ -34,7 +34,7 @@
             </div>
         </nav>
 
-    <main class="pt-20">
+    <main class="pt-20 flex-grow">
         @yield('content')
     </main>
 
