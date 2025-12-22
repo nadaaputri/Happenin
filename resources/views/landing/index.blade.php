@@ -11,35 +11,27 @@
         {{-- ABOUT SECTION --}}
         @include('components.about')
 
-        @include('components.category-card')
-
+        {{-- KATEGORI --}}
+        @include('components.category-card', ['categories' => $categories])
 
         {{-- 3. EVENT POPULER --}}
         <section id="events-list" class="mb-[50px]">
-            <h2 class="text-[1.8rem] mb-[25px] text-(--text-dark)">
-                Event Populer di Dekat Anda
-            </h2>
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800">
+                    Event Populer <span class="text-indigo-600">di Dekat Anda</span>
+                </h2>
+                <p class="text-gray-500 mt-2 text-lg">Jangan lewatkan acara-acara menarik terbaru</p>
+            </div>
 
-            @php
-                $popularEvents = [
-                    ['name' => 'Konser Malam Tahun Baru', 'id' => 1, 'date' => 'Sab, 31 Des • 21:00 WIB', 'price' => 'Rp 100.000'],
-                    ['name' => 'Workshop Coding Intensif', 'id' => 2, 'date' => 'Min, 1 Jan • 10:00 WIB', 'price' => 'Gratis'],
-                    ['name' => 'Pameran Foto Vintage', 'id' => 3, 'date' => 'Sel, 3 Jan • 14:00 WIB', 'price' => 'Rp 50.000'],
-                    ['name' => 'Pameran Foto Vintage', 'id' => 3, 'date' => 'Sel, 3 Jan • 14:00 WIB', 'price' => 'Rp 50.000'],
-                    ['name' => 'Pameran Foto Vintage', 'id' => 3, 'date' => 'Sel, 3 Jan • 14:00 WIB', 'price' => 'Rp 50.000'],
-                    ['name' => 'Pameran Foto Vintage', 'id' => 3, 'date' => 'Sel, 3 Jan • 14:00 WIB', 'price' => 'Rp 50.000'],
-                    ['name' => 'Pameran Foto Vintage', 'id' => 3, 'date' => 'Sel, 3 Jan • 14:00 WIB', 'price' => 'Rp 50.000'],
-                    ['name' => 'Pameran Foto Vintage', 'id' => 3, 'date' => 'Sel, 3 Jan • 14:00 WIB', 'price' => 'Rp 50.000'],
-
-                  
-
-                ];
-            @endphp
-
-            <div class="event-grid">
-                @foreach ($popularEvents as $event)
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                @foreach ($events as $event)
                     @include('components.event-card', ['event' => $event])
                 @endforeach
+            </div>
+
+            {{-- Pagination --}}
+            <div class="mt-6">
+                {{ $events->links() }}
             </div>
         </section>
 

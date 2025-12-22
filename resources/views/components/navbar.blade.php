@@ -1,4 +1,4 @@
-<header class="bg-white border-b border-gray-200 py-4">
+<header class="bg-white border-b border-gray-200 py-4 fixed w-full top-0 z-50">
     <div class="container mx-auto flex items-center justify-between">
 
         <!-- LOGO -->
@@ -11,9 +11,7 @@
     
         <input type="text" name="search" placeholder="Cari Event"class="w-full bg-transparent text-black placeholder-gray-400 focus:outline-none">
     
-        <button type="button" class="text-blue-400 hover:text-blue-300 transition">📍</button>
-    
-        <input type="text" name="location" placeholder="Bandung"class="w-full bg-transparent text-black placeholder-gray-400 focus:outline-none"></form>
+       </form>
     
     
 

@@ -9,11 +9,7 @@
     
     @yield('styles') 
 </head>
-<body>
-            <div class="h-16 flex items-center justify-center bg-indigo-950">
-                <h1 class="text-2xl font-bold">E-EVENT Admin</h1>
-            </div>
-        
+<body>  
             <nav class="fixed top-0 left-0 w-full bg-indigo-950 text-white shadow-md z-50 h-16">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
             
@@ -22,7 +18,7 @@
                 </div>
 
                 <div class="flex items-center space-x-4">
-                    <a href="{{ route('dashboard') }}" 
+                    <a href="{{ route('dashboard.index') }}" 
                     class="flex items-center px-3 py-2 rounded-md text-sm font-medium transition duration-150 ease-in-out
                     {{ request()->routeIs('dashboard') ? 'bg-indigo-800 text-white' : 'text-indigo-200 hover:text-white hover:bg-indigo-900' }}">
                         Dashboard
@@ -38,7 +34,7 @@
             </div>
         </nav>
 
-    <main>
+    <main class="pt-20 flex-grow">
         @yield('content')
     </main>
 
