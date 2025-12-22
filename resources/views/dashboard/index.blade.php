@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.dashboardLayout')
 
 @section('title', 'Daftar Event')
 
@@ -10,6 +10,12 @@
             {{ session('success') }}
         </div>
     @endif
+    <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+        <h1 class="text-2xl font-bold text-gray-800 mb-2">
+            Selamat Datang, {{ Auth::user()->nama }}!
+        </h1>
+        <p class="text-gray-600">Kelola daftar event dari dashboard admin ini.</p>
+    </div>
 
     <div class="flex justify-between items-center mb-6">
         <h1 class="text-2xl font-bold">Daftar Event</h1>
@@ -23,18 +29,24 @@
         <table class="w-full text-sm">
             <thead class="bg-gray-100">
                 <tr>
+                    <th class="p-3 text-left">Gambar</th>
                     <th class="p-3 text-left">Judul</th>
-                    <th class="p-3">Kategori</th>
-                    <th class="p-3">Tanggal</th>
-                    <th class="p-3">Lokasi</th>
+                    <th class="p-3 text-center">Deskripsi</th>
+                    <th class="p-3 text-center">Kategori</th>
+                    <th class="p-3 text-center">Tanggal</th>
+                    <th class="p-3 text-center">Lokasi</th>
                     <th class="p-3 text-center">Aksi</th>
                 </tr>
             </thead>
             <tbody>
 @forelse ($events as $event)
 <tr class="border-t">
+    <td class="p-3">
+        <img src="{{ asset('storage/' . $event->gambar) }}" alt="{{ $event->judul }}" class="w-24 h-24 object-cover">
+    </td>
     <td class="p-3">{{ $event->judul }}</td>
-    <td class="p-3 text-center">{{ $event->category->name }}</td>
+    <td class="p-3 text-center">{{ $event->deskripsi }}</td>
+    <td class="p-3 text-center">{{ $event->category->nama }}</td>
     <td class="p-3 text-center">{{ $event->tanggal_event }}</td>
     <td class="p-3 text-center">{{ $event->lokasi }}</td>
     <td class="p-3 text-center space-x-2">
@@ -60,7 +72,7 @@
 </tr>
 @empty
 <tr class="border-t">
-    <td colspan="5" class="p-3 text-center text-gray-500">
+    <td colspan="7" class="p-3 text-center text-gray-500">
         Belum ada event
     </td>
 </tr>

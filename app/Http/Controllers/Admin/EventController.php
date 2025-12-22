@@ -9,6 +9,7 @@ use App\Models\Category;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
+
 class EventController extends Controller
 {
     public function index()
@@ -31,8 +32,14 @@ class EventController extends Controller
             'tanggal_event' => 'required|date',
             'lokasi'        => 'required|max:255',
             'category_id'   => 'required|exists:categories,id',
-            'gambar'        => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'gambar'        => 'nullable|image|mimes:jpg,jpeg,png|max:5120',
+        ], [
+            'gambar.image' => 'File yang diupload harus berupa gambar.',
+            'gambar.mimes' => 'Format gambar harus JPG atau PNG.',
+            'gambar.max'   => 'Ukuran gambar maksimal 5 MB.',
         ]);
+
+
 
         // upload gambar jika ada
         $gambarPath = null;
@@ -50,7 +57,7 @@ class EventController extends Controller
             'gambar'        => $gambarPath,
         ]);
 
-        return redirect('/dashboard/events')->with('success', 'Event berhasil ditambahkan');
+        return redirect()->route('dashboard.index')->with('success', 'Event berhasil ditambahkan');
     }
 
     public function edit($id)
@@ -70,7 +77,10 @@ class EventController extends Controller
             'tanggal_event' => 'required|date',
             'lokasi'        => 'required|max:255',
             'category_id'   => 'required|exists:categories,id',
-            'gambar'        => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'gambar'        => 'nullable|image|mimes:jpg,jpeg,png|max:5120',
+        ], [
+            'gambar.uploaded' => 'Gagal mengunggah gambar. Pastikan ukuran file tidak melebihi batas upload server (cek php.ini, default biasanya 2MB).',
+            'gambar.max'      => 'Ukuran gambar tidak boleh lebih dari 5MB.', 
         ]);
 
         //upload gambar baru
@@ -90,7 +100,7 @@ class EventController extends Controller
             'category_id'   => $request->category_id,
         ]);
 
-        return redirect('/dashboard/events')->with('success', 'Event berhasil diperbarui');
+        return redirect()->route('dashboard.index')->with('success', 'Event berhasil diperbarui');
         
     }
 
@@ -104,7 +114,7 @@ class EventController extends Controller
         }
 
         $event->delete();
-        return redirect('/dashboard/events')->with('success', 'Event berhasil dihapus');
+        return redirect()->route('dashboard.index')->with('success', 'Event berhasil dihapus');
     }
 
 }
