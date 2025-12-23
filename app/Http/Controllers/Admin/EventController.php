@@ -8,6 +8,7 @@ use App\Models\Event;
 use App\Models\Category;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\File;
 use Barryvdh\DomPDF\Facade\Pdf;
 
 
@@ -45,7 +46,10 @@ class EventController extends Controller
         // upload gambar jika ada
         $gambarPath = null;
         if ($request->hasFile('gambar')) {
-            $gambarPath = $request->file('gambar')->store('events', 'public');
+            $file = $request->file('gambar');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('img'), $filename);
+            $gambarPath = $filename;
         }
 
         Event::create([
@@ -87,10 +91,17 @@ class EventController extends Controller
         //upload gambar baru
         if($request->hasFile('gambar')) {
             if($event->gambar) {
-                Storage::disk('public')->delete($event->gambar);
+                // hapus gambar lama di public/img
+                $oldPath = public_path('img/' . $event->gambar);
+                if (File::exists($oldPath)) {
+                    File::delete($oldPath);
+                }
             }
 
-            $event->gambar = $request->file('gambar')->store('events', 'public');
+            $file = $request->file('gambar');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('img'), $filename);
+            $event->gambar = $filename;
         }
 
         $event->update([
@@ -111,7 +122,10 @@ class EventController extends Controller
         
         //hapus gambar
         if($event->gambar) {
-            Storage::disk('public')->delete($event->gambar);
+            $gambarPath = public_path('img/' . $event->gambar);
+            if (File::exists($gambarPath)) {
+                File::delete($gambarPath);
+            }
         }
 
         $event->delete();
