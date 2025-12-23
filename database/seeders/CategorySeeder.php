@@ -15,7 +15,7 @@ class CategorySeeder extends Seeder
     public function run(): void
     {
         $categories = [
-            ['Bisnis', '💼', 'amber'], 
+            ['Bisnis', '💼', 'brown'], 
             ['Hiburan', '🎭', 'purple'],
             ['Sosial', '🥂', 'pink'],
             ['Edukasi', '🎓', 'blue'],
