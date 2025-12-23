@@ -42,7 +42,7 @@
 @forelse ($events as $event)
 <tr class="border-t">
     <td class="p-3">
-        <img src="{{ asset('storage/' . $event->gambar) }}" alt="{{ $event->judul }}" class="w-24 h-24 object-cover">
+        <img src="{{ asset('img/' . $event->gambar) }}" alt="{{ $event->judul }}" class="w-24 h-24 object-cover">
     </td>
     <td class="p-3">{{ $event->judul }}</td>
     <td class="p-3 text-center">{{ $event->deskripsi }}</td>

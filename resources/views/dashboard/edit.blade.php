@@ -81,7 +81,7 @@
             @if($event->gambar)
                 <div class="mb-2">
                     <p class="text-sm text-gray-500 mb-1">Gambar Saat Ini:</p>
-                    <img src="{{ asset('storage/' . $event->gambar) }}" alt="Current Image" class="w-32 h-32 object-cover rounded shadow">
+                    <img src="{{ asset('img/' . $event->gambar) }}" alt="Current Image" class="w-32 h-32 object-cover rounded shadow">
                 </div>
             @endif
 
