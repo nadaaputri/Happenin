@@ -11,11 +11,9 @@ class SearchController extends Controller
     public function searchAdmin(Request $request)
     {
         $query = $request->get('keyword');
-        $events = Event::where('judul', 'LIKE', "%{$query}%")->get();
-        $events->map(function($event) {
-            $event->image_url = asset('storage/' . $event->image);
-            return $event;
-        });
+        $events = Event::with('category')
+                ->where('judul', 'LIKE', "%{$query}%")
+                ->get();
         return response()->json($events); 
     }
 
@@ -23,8 +21,9 @@ class SearchController extends Controller
     public function searchPublic(Request $request)
     {
         $query = $request->get('keyword');
-        $events = Event::where('judul', 'LIKE', "%{$query}%")
-            ->where('event_date', '>=', now()) 
+        $events = Event::with('category')
+            ->where('judul', 'LIKE', "%{$query}%")
+            ->where('tanggal_event', '>=', now()) 
             ->limit(6)
             ->get();
         return response()->json($events); 

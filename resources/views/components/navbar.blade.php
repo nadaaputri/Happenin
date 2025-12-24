@@ -5,11 +5,11 @@
         <a href="/" class="text-2xl font-bold text-gray-900">e-vent</a>
 
         <!-- SEARCH FORM -->
-        <form class="navbar-search-bar flex items-center gap-3 grow mx-6 bg-gray-100 text-gray-700 px-4 py-2 rounded-lg" action="/events" method="GET">
+        <form class="navbar-search-bar flex items-center gap-3 grow mx-6 bg-gray-100 text-gray-700 px-4 py-2 rounded-lg" action="/events" method="GET" onsubmit="return false;">
     
         <button type="submit" class="text-black-300 hover:text-black transition">🔍</button>
     
-        <input type="text" name="search" placeholder="Cari Event"class="w-full bg-transparent text-black placeholder-gray-400 focus:outline-none">
+        <input type="text" id="search-input" name="search" placeholder="Cari Event"class="w-full bg-transparent text-black placeholder-gray-400 focus:outline-none">
     
        </form>
     

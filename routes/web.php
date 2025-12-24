@@ -91,8 +91,8 @@ Route::middleware(['auth', 'isAdmin'])
 
 // Group request AJAX
 Route::prefix('ajax')->group(function () {
-    Route::get('/search', [SearchController::class, 'searchPublic']);
-    Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
-        Route::get('/search', [SearchController::class, 'searchAdmin']);
+    Route::get('/search', [SearchController::class, 'searchPublic'])->name('ajax.search.public');
+    Route::middleware(['auth', 'isAdmin'])->prefix('admin')->group(function () {
+        Route::get('/search', [SearchController::class, 'searchAdmin'])->name('ajax.search.admin');
     });
 });
