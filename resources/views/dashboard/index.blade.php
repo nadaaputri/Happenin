@@ -45,7 +45,11 @@
         <img src="{{ asset('img/' . $event->gambar) }}" alt="{{ $event->judul }}" class="w-24 h-24 object-cover">
     </td>
     <td class="p-3">{{ $event->judul }}</td>
-    <td class="p-3 text-center">{{ $event->deskripsi }}</td>
+    <td class="p-3 text-center max-w-xs">
+        <p class="line-clamp-3 text-gray-600">
+            {{ $event->deskripsi }}
+        </p>
+    </td>
     <td class="p-3 text-center">{{ $event->category->nama }}</td>
     <td class="p-3 text-center">{{ $event->tanggal_event }}</td>
     <td class="p-3 text-center">{{ $event->lokasi }}</td>

@@ -6,24 +6,66 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Event;
 use App\Models\Category;
+use Illuminate\Support\Facades\Http;
+use Carbon\Carbon;
 
 class EventController extends Controller
 {
     public function show($id)
     {
         $event = Event::with('category')->findOrFail($id);
+        
+        $event->is_holiday = $this->isHoliday(
+            Carbon::parse($event->tanggal_event)->format('Y-m-d')
+        );
+
         return view('events.show', compact('event'));
     }
-    // Method index() untuk landing page dan menampilkan event + kategori
+
+    private function isHoliday($date)
+    {
+        // 1. Cek apakah Weekend (Sabtu/Minggu)
+        $carbonDate = Carbon::parse($date);
+        if ($carbonDate->isWeekend()) {
+            return true;
+        }
+
+        // 2. Cek apakah Hari Libur Nasional dari API
+        // Gunakan static variable untuk cache sederhana dalam satu request
+        static $holidays = null;
+
+        if ($holidays === null) {
+            try {
+                $response = Http::get('https://api-harilibur.vercel.app/api');
+                if ($response->successful()) {
+                    $holidays = $response->json();
+                } else {
+                    $holidays = [];
+                }
+            } catch (\Exception $e) {
+                $holidays = [];
+            }
+        }
+
+        foreach ($holidays as $holiday) {
+            if (
+                $holiday['holiday_date'] === $date &&
+                $holiday['is_national_holiday'] === true
+            ) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    
     public function index(Request $request)
     {
-        // Ambil semua kategori (untuk tombol/ikon kategori)
         $categories = Category::all();
 
-        // Siapkan query builder event dengan eager loading category
         $query = Event::with('category')->latest();
 
-        // Filter kategori jika ada request ?category=slug
         if ($request->has('category') && $request->category != '') {
             $category = Category::where('slug', $request->category)->first();
             if ($category) {
@@ -31,10 +73,15 @@ class EventController extends Controller
             }
         }
 
-        // Pagination, 6 item per halaman, dan append query string supaya filter tidak hilang
         $events = $query->paginate(6)->appends($request->query());
 
-        // Kirim data ke view
+        $events->getCollection()->transform(function ($event) {
+            $event->is_holiday = $this->isHoliday(
+                Carbon::parse($event->tanggal_event)->format('Y-m-d')
+            );
+            return $event;
+        });
+
         return view('landing.index', compact('events', 'categories'));
     }
 
@@ -49,7 +96,13 @@ class EventController extends Controller
         ->latest()
         ->paginate(6);
 
-        // Agar pagination tetap membawa kategori slug di query string
+        $events->getCollection()->transform(function ($event) {
+            $event->is_holiday = $this->isHoliday(
+                Carbon::parse($event->tanggal_event)->format('Y-m-d')
+            );
+            return $event;
+        });
+
         $events->appends(['category' => $slug]);
 
         return view('landing.index', compact('events', 'categories', 'category'));

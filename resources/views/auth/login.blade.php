@@ -1,54 +1,60 @@
-@extends('layouts.app')
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Happenin</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-gray-100 h-screen w-screen overflow-hidden flex items-center justify-center">
 
-@section('title', 'Login')
+    <div class="bg-white p-8 rounded-xl shadow-xl w-full max-w-md">
+        
+        <div class="text-center mb-6">
+            <h1 class="text-3xl font-bold text-indigo-700">Happenin</h1>
+            <p class="text-gray-500 mt-2">Selamat datang kembali!</p>
+        </div>
 
-@section('content')
-<div class="min-h-screen flex items-center justify-center bg-gray-100 px-4">
-
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
-        <h2 class="text-3xl font-bold text-center mb-6">
-            e -vent 
-        </h2>
-
-        {{-- Pemanggil Alert --}}
-        @include('components.auth-alert')
+        @if(session('error'))
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
+                <span class="block sm:inline">{{ session('error') }}</span>
+            </div>
+        @endif
 
         <form method="POST" action="{{ route('login.post') }}" class="space-y-5">
             @csrf
-
-            {{-- Email --}}
+            
             <div>
-                <label class="block mb-1 text-gray-700">Email</label>
-                <input type="email"
-                       placeholder="email@example.com"
-                       name="email"
-                       class="w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-indigo-500 outline-none">
+                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                <input type="email" name="email" id="email" 
+                    class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
+                    placeholder="nama@email.com" required>
             </div>
 
-            {{-- Password --}}
             <div>
-                <label class="block mb-1 text-gray-700">Password</label>
-                <input type="password"
-                       placeholder="••••••••"
-                       name="password"
-                       class="w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-indigo-500 outline-none">
+                <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                <input type="password" name="password" id="password" 
+                    class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
+                    placeholder="••••••••" required>
             </div>
 
-            {{-- BUTTON --}}
-            <button type="submit"
-                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl text-lg transition">
-                Masuk
+            <button type="submit" 
+                class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 px-4 rounded-lg transition duration-200 shadow-md">
+                Login
             </button>
-
-            {{-- LINK --}}
-            <p class="text-center text-gray-600">
-                Belum punya akun?
-                <a href="/register" class="text-indigo-600 hover:underline">
-                    Daftar
-                </a>
-            </p>
+            
+            <div class="text-center mt-4">
+                <p class="text-sm text-gray-600">
+                    Belum punya akun? <a href="{{ route('register') }}" class="text-indigo-600 hover:underline">Daftar disini</a>
+                </p>
+                <div class="mt-2">
+                    <a href="{{ route('home') }}" class="text-xs text-gray-500 hover:text-indigo-500">
+                        &larr; Kembali ke Beranda
+                    </a>
+                </div>
+            </div>
         </form>
     </div>
 
-</div>
-@endsection
+</body>
+</html>

@@ -64,6 +64,24 @@
                                 </p>
                             </div>
                         </div>
+
+                        {{-- STATUS HARI --}}
+                        <div class="flex items-start">
+                            <div>
+                                <p class="text-xs text-gray-500 font-bold uppercase">🔖 Status Info</p>
+                                <div class="mt-1">
+                                    @if ($event->is_holiday)
+                                        <span class="inline-flex items-center text-xs px-2 py-1 rounded bg-red-100 text-red-600 font-semibold border border-red-200">
+                                            Hari Libur
+                                        </span>
+                                    @else
+                                        <span class="inline-flex items-center text-xs px-2 py-1 rounded bg-green-100 text-green-600 font-semibold border border-green-200">
+                                            Hari Kerja
+                                        </span>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     {{-- DESKRIPSI --}}
