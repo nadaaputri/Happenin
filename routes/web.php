@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\User\EventController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
+use App\Http\Controllers\SearchController;
 
 
 // Route lainnya (Create Event)
@@ -86,4 +87,12 @@ Route::middleware(['auth', 'isAdmin'])
         Route::get('/{id}/edit', [AdminEventController::class, 'edit'])->name('edit');
         Route::put('/{id}', [AdminEventController::class, 'update'])->name('update');
         Route::delete('/{id}', [AdminEventController::class, 'destroy'])->name('destroy');
+});
+
+// Group request AJAX
+Route::prefix('ajax')->group(function () {
+    Route::get('/search', [SearchController::class, 'searchPublic']);
+    Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
+        Route::get('/search', [SearchController::class, 'searchAdmin']);
+    });
 });
