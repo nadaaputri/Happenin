@@ -26,7 +26,7 @@
                     <a href="{{ route('home') }}" 
                     class="flex items-center px-3 py-2 rounded-md text-sm font-medium transition duration-150 ease-in-out
                     {{ request()->routeIs('home') ? 'bg-indigo-800 text-white' : 'text-indigo-200 hover:text-white hover:bg-indigo-900' }}">
-                        Event
+                        Landing page
                     </a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
