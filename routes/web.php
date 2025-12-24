@@ -40,7 +40,7 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'isAdmin'])->name('dashboard');
 
 //route untuk public
-Route::get('/category/{slug}', [App\Http\Controllers\User\EventController::class, 'byCategory']);
+Route::get('/category/{slug}', [App\Http\Controllers\User\EventController::class, 'byCategory'])->name('events.byCategory');
 Route::get('/event/{id}', [App\Http\Controllers\User\EventController::class, 'show']);
 
 //route untuk admin
@@ -62,7 +62,7 @@ Route::get('/', [EventController::class, 'index'])->name('home');
 Route::get('/event/{id}', [EventController::class, 'show'])->name('events.show');
 
 // route kategori
-Route::get('/category/{slug}', [EventController::class, 'byCategory'])->name('events.byCategory');
+Route::get('category/{slug}', [EventController::class, 'byCategory'])->name('events.byCategory');
 
 // Auth 
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
