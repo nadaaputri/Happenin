@@ -21,7 +21,7 @@
         <div>
             <h3 class="text-lg font-semibold mb-4">Kontak</h3>
             <ul class="space-y-3 text-sm text-black-100">
-                <li>supporthappenin@gmail.com</li>
+                <li>happenin@gmail.com</li>
                 <li>0812-0000-1111</li>
             </ul>
         </div>
