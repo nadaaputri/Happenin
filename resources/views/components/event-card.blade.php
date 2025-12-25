@@ -25,6 +25,19 @@
         <div class="text-sm font-bold text-orange-600 mb-1 uppercase tracking-wide">
             {{ \Carbon\Carbon::parse($event->tanggal_event)->translatedFormat('d F Y') }}
         </div>
+
+        {{-- Status Hari --}}
+        <div class="mb-2">
+            @if ($event->is_holiday)
+                <span class="text-xs px-2 py-1 rounded bg-red-100 text-red-600 font-semibold">
+                    Hari Libur
+                </span>
+            @else
+                <span class="text-xs px-2 py-1 rounded bg-green-100 text-green-600 font-semibold">
+                    Hari Kerja
+                </span>
+            @endif
+        </div>
         
         {{-- Judul --}}
         <h4 class="text-lg font-bold text-gray-900 mb-2 line-clamp-2 leading-tight min-h-[3rem]">

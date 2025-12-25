@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-EVENT | @yield('title', 'Dashboard')</title>
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<title>E-EVENT | @yield('title', 'Dashboard')</title>
     
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     
@@ -23,6 +23,11 @@
                     {{ request()->routeIs('dashboard') ? 'bg-indigo-800 text-white' : 'text-indigo-200 hover:text-white hover:bg-indigo-900' }}">
                         Dashboard
                     </a>
+                    <a href="{{ route('home') }}" 
+                    class="flex items-center px-3 py-2 rounded-md text-sm font-medium transition duration-150 ease-in-out
+                    {{ request()->routeIs('home') ? 'bg-indigo-800 text-white' : 'text-indigo-200 hover:text-white hover:bg-indigo-900' }}">
+                        Landing page
+                    </a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit"
@@ -38,8 +43,11 @@
         @yield('content')
     </main>
 
-    {{-- Memanggil Footer --}}
-    @include('components.footer')
+    <footer class="footer bg-indigo-950 text-white p-4 ">
+        <div class="container" style="text-align: center;">
+            <p>&copy; 2025 WEB-EVENT Project. Dibuat dengan semangat Eventbrite.</p>
+        </div>
+    </footer>
 
     @yield('scripts')
     <script>
