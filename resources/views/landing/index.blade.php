@@ -24,7 +24,6 @@
         
 
         {{-- 3. EVENT POPULER --}}
-<<<<<<< HEAD
         <section id="events-list" class="mb-12.5">
             <div class="text-center mb-10">
                 <h2 class="text-3xl md:text-4xl font-bold text-gray-800">
@@ -38,7 +37,6 @@
                     @include('components.event-card', ['event' => $event])
                 @endforeach
             </div>
-=======
         <section id="events-list" class="mb-[50px]">
             
                 <div class="text-center mb-10">
@@ -55,8 +53,6 @@
                         <p class="text-gray-500 mt-2 text-lg">Jangan lewatkan acara-acara menarik terbaru</p>
                     @endif
                 </div>
->>>>>>> afab41b23f11789374137351ee174ecea352339c
-
             
                 <div id="events-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     @forelse ($events as $event)
