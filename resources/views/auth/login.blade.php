@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 @extends('layouts.app')
 
 @section('title', 'Login')
@@ -13,7 +12,7 @@
 
         {{-- Pemanggil Alert --}}
         @include('components.auth-alert')
-=======
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -36,7 +35,6 @@
                 <span class="block sm:inline">{{ session('error') }}</span>
             </div>
         @endif
->>>>>>> afab41b23f11789374137351ee174ecea352339c
 
         <form method="POST" action="{{ route('login.post') }}" class="space-y-5">
             @csrf
