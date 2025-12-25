@@ -15,7 +15,7 @@
         @include('components.category-card', ['categories' => $categories])
 
         {{-- 3. EVENT POPULER --}}
-        <section id="events-list" class="mb-[50px]">
+        <section id="events-list" class="mb-12.5">
             <div class="text-center mb-10">
                 <h2 class="text-3xl md:text-4xl font-bold text-gray-800">
                     Event Populer <span class="text-indigo-600">di Dekat Anda</span>
@@ -35,14 +35,7 @@
             </div>
         </section>
 
-        {{-- 4. HELP CENTER --}}
-        <section 
-            id="help-center" 
-            class="mt-[50px] p-5 text-center bg-[#f0f0f0]"
-        >
-            <h2>Pusat Bantuan (Help Center)</h2>
-            <p>Bagian ini akan menjadi link bantuan di halaman yang sama.</p>
-        </section>
 
+        @include('components.help-center')
     </div>
 @endsection

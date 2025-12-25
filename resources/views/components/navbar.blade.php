@@ -2,7 +2,7 @@
     <div class="container mx-auto flex items-center justify-between">
 
         <!-- LOGO -->
-        <a href="/" class="text-2xl font-bold text-gray-900">e-vent</a>
+        <a href="/" class="text-2xl font-bold text-gray-900">Happenin</a>
 
         <!-- SEARCH FORM -->
         <form class="navbar-search-bar flex items-center gap-3 grow mx-6 bg-gray-100 text-gray-700 px-4 py-2 rounded-lg" action="/events" method="GET">

@@ -7,7 +7,7 @@
 
     <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
         <h2 class="text-3xl font-bold text-center mb-6">
-            e -vent 
+            Happenin 
         </h2>
 
         {{-- Pemanggil Alert --}}

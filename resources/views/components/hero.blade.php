@@ -5,7 +5,7 @@
 </head>
 
 
-<section id="hero-banner" class="relative w-full h-[300px] md:h-[360px] overflow-hidden mt-8 rounded 2xl::">
+<section id="hero-banner" class="relative w-full h-75 md:h-90 overflow-hidden mt-8 rounded 2xl::">
 
     <!-- Swiper Container -->
     <div class="swiper mySwiper w-full h-full">
@@ -33,7 +33,7 @@
 
                     <a href="#"
                        class="bg-blue-600 hover:bg-blue-700 transition px-6 py-3 rounded-lg text-white font-semibold w-fit">
-                       Beli Tiket Sekarang!
+                    Jelajahi Event
                     </a>
                 </div>
             </div>
