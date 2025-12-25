@@ -24,6 +24,19 @@
         
 
         {{-- 3. EVENT POPULER --}}
+        <section id="events-list" class="mb-12.5">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800">
+                    Event Populer <span class="text-indigo-600">di Dekat Anda</span>
+                </h2>
+                <p class="text-gray-500 mt-2 text-lg">Jangan lewatkan acara-acara menarik terbaru</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                @foreach ($events as $event)
+                    @include('components.event-card', ['event' => $event])
+                @endforeach
+            </div>
         <section id="events-list" class="mb-[50px]">
             
                 <div class="text-center mb-10">
@@ -40,7 +53,6 @@
                         <p class="text-gray-500 mt-2 text-lg">Jangan lewatkan acara-acara menarik terbaru</p>
                     @endif
                 </div>
-
             
                 <div id="events-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     @forelse ($events as $event)
@@ -69,14 +81,7 @@
                 </div>
         </section>
 
-        {{-- 4. HELP CENTER --}}
-        <section 
-            id="help-center" 
-            class="mt-[50px] p-5 text-center bg-[#f0f0f0]"
-        >
-            <h2>Pusat Bantuan (Help Center)</h2>
-            <p>Bagian ini akan menjadi link bantuan di halaman yang sama.</p>
-        </section>
 
+        @include('components.help-center')
     </div>
 @endsection

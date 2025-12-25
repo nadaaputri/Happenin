@@ -1,7 +1,7 @@
 <section id="category-menu" class="mt-16 mb-20">
     <div class="text-center mb-10">
         <h2 class="text-3xl md:text-4xl font-bold text-gray-800">
-            Jelajahi <span class="text-indigo-600">Kategori</span> Event
+            Jelajah Kategori Event
         </h2>
         <p class="text-gray-500 mt-2 text-lg">Temukan aktivitas seru sesuai minatmu</p>
     </div>
