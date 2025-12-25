@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<title>E-EVENT | @yield('title', 'Dashboard')</title>
+<title>Happenin | @yield('title', 'Dashboard')</title>
     
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     
