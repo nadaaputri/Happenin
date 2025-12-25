@@ -7,21 +7,17 @@
 
 <section id="hero-banner" class="relative w-full h-75 md:h-90 overflow-hidden mt-8 rounded 2xl::">
 
-    <!-- Swiper Container -->
     <div class="swiper mySwiper w-full h-full">
 
         <div class="swiper-wrapper">
 
-            <!-- Slide 1 -->
             <div class="swiper-slide relative">
                 <img src="/img/Hero1.jpg" 
                      class="w-full h-full object-cover"
-                     alt="Slide 1">
+                     alt="Slide 1"> 
 
-                <!-- Overlay -->
                 <div class="absolute inset-0 bg-black/40"></div>
 
-                <!-- Content -->
                 <div class="absolute inset-0 flex flex-col justify-center px-10 md:px-20 text-white max-w-xl">
                     <p class="uppercase tracking-widest text-sm mb-3">
                         Ini Waktunya Hiburan
