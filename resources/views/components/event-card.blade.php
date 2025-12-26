@@ -20,7 +20,7 @@
         @endif
     </div>
     
-    <div class="p-5 flex flex-col flex-grow">
+    <div class="p-5 flex flex-col grow">
         {{-- Tanggal --}}
         <div class="text-sm font-bold text-orange-600 mb-1 uppercase tracking-wide">
             {{ \Carbon\Carbon::parse($event->tanggal_event)->translatedFormat('d F Y') }}
@@ -40,7 +40,7 @@
         </div>
         
         {{-- Judul --}}
-        <h4 class="text-lg font-bold text-gray-900 mb-2 line-clamp-2 leading-tight min-h-[3rem]">
+        <h4 class="text-lg font-bold text-gray-900 mb-2 line-clamp-2 leading-tight min-h-12">
             {{ $event->judul }}
         </h4>
         
@@ -51,7 +51,7 @@
         </p>
 
         {{-- Deskripsi Singkat (Optional) --}}
-        <p class="text-sm text-gray-600 line-clamp-3 mb-4 flex-grow">
+        <p class="text-sm text-gray-600 line-clamp-3 mb-4 grow">
             {{ Str::limit($event->deskripsi, 100) }}
         </p>
         

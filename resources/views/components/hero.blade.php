@@ -6,11 +6,11 @@
     <div class="swiper mySwiper w-full h-full">
         <div class="swiper-wrapper">
             <div class="swiper-slide relative">
-                <img src="/img/Hero1.jpg" 
+                <img src="/img/hero1.png" 
                      class="w-full h-full object-cover"
                      alt="Slide 1"> 
 
-                <div class="absolute inset-0 bg-black/40"></div>
+                <div class="absolute inset-0 bg-black/10"></div>
 
                 <div class="absolute inset-0 flex flex-col justify-center px-10 md:px-20 text-white max-w-xl">
                     <p class="uppercase tracking-widest text-sm mb-3">
@@ -30,11 +30,11 @@
 
             <!-- Slide 2 -->
             <div class="swiper-slide relative">
-                <img src="/img/Hero.jpg" 
+                <img src="/img/hero2.png" 
                      class="w-full h-full object-cover"
                      alt="Slide 2">
 
-                <div class="absolute inset-0 bg-black/40"></div>
+                <div class="absolute inset-0 bg-black/10"></div>
 
                 <div class="absolute inset-0 flex flex-col justify-center px-10 md:px-20 text-white max-w-xl">
                     <p class="uppercase tracking-widest text-sm mb-3">
