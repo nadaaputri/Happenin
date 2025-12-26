@@ -14,9 +14,9 @@
             Misi kami adalah menghubungkan orang-orang dengan pengalaman yang berarti melalui teknologi dan tampilan antarmuka yang menarik.
         </p>
         
-        <a href="#"
+        <a href="#events-list"
         class="inline-block px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-lg rounded-xl transition">
-        Pelajari Lebih Lanjut
+        Lihat Event
     </a>
     </div>
     </div>
