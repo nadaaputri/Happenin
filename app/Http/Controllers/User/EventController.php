@@ -73,7 +73,7 @@ class EventController extends Controller
             }
         }
 
-        $events = $query->paginate(6)->appends($request->query());
+        $events = $query->paginate(9)->appends($request->query());
 
         $events->getCollection()->transform(function ($event) {
             $event->is_holiday = $this->isHoliday(

@@ -5,6 +5,8 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>Happenin | @yield('title', 'Dashboard')</title>
     
+    <link rel="icon" type="image/png" href="{{ asset('img/logo-happenin.png') }}">
+    
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     
     @yield('styles') 
@@ -13,8 +15,9 @@
             <nav class="fixed top-0 left-0 w-full bg-indigo-950 text-white shadow-md z-50 h-16">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
             
-                <div class="flex items-center">
-                    <h1 class="text-xl font-bold tracking-wider">E-EVENT Admin</h1>
+                <div class="flex items-center gap-2">
+                    <img src="{{ asset('img/logo-happenin.png') }}" alt="Logo" class="h-8">
+                    <h1 class="text-xl font-bold tracking-wider">Happenin' Dashboard</h1>
                 </div>
 
                 <div class="flex items-center space-x-4">
