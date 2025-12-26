@@ -15,12 +15,12 @@ class CategorySeeder extends Seeder
     public function run(): void
     {
         $categories = [
-            ['Bisnis', '💼', 'brown'], 
-            ['Hiburan', '🎭', 'purple'],
-            ['Sosial', '🥂', 'pink'],
-            ['Edukasi', '🎓', 'blue'],
-            ['Olahraga', '🏃‍♂️', 'green'],
-            ['Amal', '❤️', 'red'],
+            ['Bisnis', '💼', 'orange'], 
+            ['Hiburan', '🎭', 'teal'],
+            ['Sosial', '🥂', 'blue'],
+            ['Edukasi', '🎓', 'cyan'],
+            ['Olahraga', '🏃‍♂️', 'indigo'],
+            ['Amal', '❤️', 'pink'],
         ];
 
         foreach ($categories as $category) {
