@@ -29,11 +29,10 @@
         <h1 class="text-2xl font-bold">Daftar Event</h1>
     
         <div class="flex items-center gap-3">
-            <button
-                type="button"
+            <a href="{{ route('admin.events.download-pdf') }}" 
                 class="flex items-center gap-2 bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700 transition">
                 🖨️ Cetak PDF
-            </button>
+            </a>
     
             <a href="/dashboard/create"
                class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">
