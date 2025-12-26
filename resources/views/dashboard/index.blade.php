@@ -25,13 +25,23 @@
     
        </form>
 
-    <div class="flex justify-between items-center mb-6">
+       <div class="flex justify-between items-center mb-6">
         <h1 class="text-2xl font-bold">Daftar Event</h1>
-        <a href="/dashboard/create"
-           class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
-            + Tambah Event
-        </a>
+    
+        <div class="flex items-center gap-3">
+            <button
+                type="button"
+                class="flex items-center gap-2 bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700 transition">
+                🖨️ Cetak PDF
+            </button>
+    
+            <a href="/dashboard/create"
+               class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">
+                + Tambah Event
+            </a>
+        </div>
     </div>
+    
 
     <div class="bg-white shadow rounded-lg overflow-hidden">
         <table class="w-full text-sm">

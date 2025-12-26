@@ -11,8 +11,8 @@
     
     @yield('styles') 
 </head>
-<body>  
-            <nav class="fixed top-0 left-0 w-full bg-indigo-950 text-white shadow-md z-50 h-16">
+<body class="min-h-screen flex flex-col">
+    <nav class="fixed top-0 left-0 w-full bg-indigo-950 text-white shadow-md z-50 h-16">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
             
                 <div class="flex items-center gap-2">
@@ -42,13 +42,13 @@
             </div>
         </nav>
 
-    <main class="pt-20 flex-grow">
+    <main class="pt-20 grow">
         @yield('content')
     </main>
 
-    <footer class="footer bg-indigo-950 text-white p-4 ">
+    <footer class="footer bg-indigo-950 text-white p-4  mt-7 w-full">
         <div class="container" style="text-align: center;">
-            <p>&copy; 2025 WEB-EVENT Project. Dibuat dengan semangat Eventbrite.</p>
+            <p>&copy; 2025 Happenin' Project. All rights reserved.</p>
         </div>
     </footer>
 
