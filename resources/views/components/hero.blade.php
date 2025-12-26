@@ -1,16 +1,10 @@
 <head>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    
 </head>
-
-
-<section id="hero-banner" class="relative w-full h-75 md:h-90 overflow-hidden mt-8 rounded 2xl::">
-
+<section id="hero-banner" class="relative w-full h-100 md:h-90 overflow-hidden rounded 2xl::">
     <div class="swiper mySwiper w-full h-full">
-
         <div class="swiper-wrapper">
-
             <div class="swiper-slide relative">
                 <img src="/img/Hero1.jpg" 
                      class="w-full h-full object-cover"
@@ -27,7 +21,7 @@
                         Buat Ini Terkesan
                     </h2>
 
-                    <a href="#"
+                    <a href="#events-list"
                        class="bg-blue-600 hover:bg-blue-700 transition px-6 py-3 rounded-lg text-white font-semibold w-fit">
                     Jelajahi Event
                     </a>

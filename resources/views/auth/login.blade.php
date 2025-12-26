@@ -1,22 +1,10 @@
-@section('title', 'Login')
-
-@section('content')
-<div class="min-h-screen flex items-center justify-center bg-gray-100 px-4">
-
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
-        <h2 class="text-3xl font-bold text-center mb-6">
-            Happenin 
-        </h2>
-
-        {{-- Pemanggil Alert --}}
-        @include('components.auth-alert')
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | Happenin</title>
+    <title>Login | Happenin'</title>
+    <link rel="icon" type="image/png" href="{{ asset('img/logo-happenin.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-gray-100 h-screen w-screen overflow-hidden flex items-center justify-center">
@@ -24,7 +12,7 @@
     <div class="bg-white p-8 rounded-xl shadow-xl w-full max-w-md">
         
         <div class="text-center mb-6">
-            <h1 class="text-3xl font-bold text-indigo-700">Happenin</h1>
+            <img src="{{ asset('img/logo-happenin.png') }}" alt="Happenin Logo" class="h-12 mx-auto mb-2">
             <p class="text-gray-500 mt-2">Selamat datang kembali!</p>
         </div>
 

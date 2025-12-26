@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-EVENT | @yield('title', 'Beranda')</title>
+    <title>Happenin'</title>
+    
+    <link rel="icon" type="image/png" href="{{ asset('img/logo-happenin.png') }}">
     
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     

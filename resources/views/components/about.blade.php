@@ -1,5 +1,5 @@
-<div id="about" class="w-full bg-white py-20 px-6">
-    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div id="about" class="w-full">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
         
     <div class="space-y-6">
         <h2 class="text-4xl font-bold text-gray-800 leading-tight">

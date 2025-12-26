@@ -21,7 +21,7 @@ body {
     font-family: var(--font-family);
     background-color: var(--bg-page);
     color: var(--text-dark);
-    margin: 0;
+    /* margin: 0; */
     line-height: 1.5;
 }
 
@@ -35,13 +35,13 @@ html {
     width: 95%;
     max-width: 1400px; 
     margin: 0 auto;
-    padding: 0 15px;
+    padding: 0 20px;
 }
 
 /* ------------------  KOMPONEN NAVBAR ------------------ */
 .header {
     background-color: var(--bg-light);
-    padding: 15px 0;
+    padding: 5px 0;
     border-bottom: 1px solid #e9ecef;
 }
 
@@ -66,7 +66,7 @@ html {
     height: 400px; 
     background-color: #eee; 
     border-radius: 8px;
-    margin-top: 20px;
+    margin-top: 15px;
     margin-bottom: 40px;
     overflow: hidden;
 }
