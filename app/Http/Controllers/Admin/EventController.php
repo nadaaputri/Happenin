@@ -136,7 +136,7 @@ class EventController extends Controller
     {
         $events = Event::with('category')->get();
 
-        $pdf = Pdf::loadView('dashboard.index', compact('events'));
+        $pdf = Pdf::loadView('events.events-report', compact('events'));
         $pdf->setPaper('a4', 'landscape');
         $fileName = 'laporan-events-' . date('Y-m-d') . '.pdf';
 
