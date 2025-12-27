@@ -53,7 +53,6 @@
                         <div class="bg-gray-100 rounded-xl p-8 inline-block">
                             <span class="text-4xl">😔</span>
                             <p class="text-gray-500 text-lg mt-2">Belum ada event untuk kategori ini.</p>
-                            <a href="{{ route('home') }}" class="text-indigo-600 font-semibold mt-2 inline-block hover:underline">Lihat semua event</a>
                         </div>
                     </div>
                 @endforelse 
