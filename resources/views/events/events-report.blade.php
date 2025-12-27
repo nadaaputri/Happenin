@@ -1,146 +1,161 @@
-<?php
+<!DOCTYPE html>
+<html lang="id">
 
-namespace App\Http\Controllers\Admin;
+<head>
+    <meta charset="UTF-8">
+    <title>Laporan Event</title>
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use App\Models\Event;
-use App\Models\Category;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\File;
-use Barryvdh\DomPDF\Facade\Pdf;
-
-
-class EventController extends Controller
-{
-    public function index()
-    {
-        $events = Event::with('category', 'user')->latest()->paginate(9);
-        return view('dashboard.index', compact('events'));
-    }
-
-    public function create()
-    {
-        $categories = Category::all();
-        return view('dashboard.create', compact('categories'));
-    }
-
-    public function store(Request $request)
-    {
-        $request->validate([
-            'judul'         => 'required|string|max:100',
-            'deskripsi'     => 'required',
-            'tanggal_event' => 'required|date',
-            'lokasi'        => 'required|max:255',
-            'category_id'   => 'required|exists:categories,id',
-            'gambar'        => 'nullable|image|mimes:jpg,jpeg,png|max:5120',
-        ], [
-            'gambar.image' => 'File yang diupload harus berupa gambar.',
-            'gambar.mimes' => 'Format gambar harus JPG atau PNG.',
-            'gambar.max'   => 'Ukuran gambar maksimal 5 MB.',
-        ]);
-
-
-
-        // upload gambar jika ada
-        $gambarPath = null;
-        if ($request->hasFile('gambar')) {
-            $file = $request->file('gambar');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('img'), $filename);
-            $gambarPath = $filename;
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #ffffff;
+            color: #222;
+            margin: 0;
+            padding: 24px;
         }
 
-        Event::create([
-            'user_id'       => Auth::id(), 
-            'category_id'   => $request->category_id,
-            'judul'         => $request->judul,
-            'deskripsi'     => $request->deskripsi,
-            'tanggal_event' => $request->tanggal_event,
-            'lokasi'        => $request->lokasi,
-            'gambar'        => $gambarPath,
-        ]);
-
-        return redirect()->route('dashboard.index')->with('success', 'Event berhasil ditambahkan');
-    }
-
-    public function edit($id)
-    {
-        $event = Event::findOrFail($id);
-        $categories = Category::all();
-        return view('dashboard.edit', compact('event', 'categories'));
-    }
-
-    public function update(Request $request, $id)
-    {
-        $event = Event::findOrFail($id);
-        
-        $request->validate([
-            'judul'         => 'required|string|max:100',
-            'deskripsi'     => 'required',
-            'tanggal_event' => 'required|date',
-            'lokasi'        => 'required|max:255',
-            'category_id'   => 'required|exists:categories,id',
-            'gambar'        => 'nullable|image|mimes:jpg,jpeg,png|max:5120',
-        ], [
-            'gambar.uploaded' => 'Gagal mengunggah gambar. Pastikan ukuran file tidak melebihi batas upload server (cek php.ini, default biasanya 2MB).',
-            'gambar.max'      => 'Ukuran gambar tidak boleh lebih dari 5MB.', 
-        ]);
-
-        //upload gambar baru
-        if($request->hasFile('gambar')) {
-            if($event->gambar) {
-                // hapus gambar lama di public/img
-                $oldPath = public_path('img/' . $event->gambar);
-                if (File::exists($oldPath)) {
-                    File::delete($oldPath);
-                }
-            }
-
-            $file = $request->file('gambar');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('img'), $filename);
-            $event->gambar = $filename;
+        .page-header {
+            margin-bottom: 16px;
         }
 
-        $event->update([
-            'judul'         => $request->judul,
-            'deskripsi'     => $request->deskripsi,
-            'tanggal_event' => $request->tanggal_event,
-            'lokasi'        => $request->lokasi,
-            'category_id'   => $request->category_id,
-        ]);
-
-        return redirect()->route('dashboard.index')->with('success', 'Event berhasil diperbarui');
-        
-    }
-
-    public function destroy($id)
-    {
-        $event = Event::findOrFail($id);
-        
-        //hapus gambar
-        if($event->gambar) {
-            $gambarPath = public_path('img/' . $event->gambar);
-            if (File::exists($gambarPath)) {
-                File::delete($gambarPath);
-            }
+        .page-header h1 {
+            font-size: 22px;
+            font-weight: bold;
+            margin: 0;
         }
 
-        $event->delete();
-        return redirect()->route('dashboard.index')->with('success', 'Event berhasil dihapus');
-    }
+        .page-header p {
+            font-size: 13px;
+            margin: 4px 0 0;
+            color: #555;
+        }
 
-    public function downloadPdf()
-    {
-        $events = Event::with('category')->get();
+        .table-container {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            overflow: hidden;
+        }
 
-        $pdf = Pdf::loadView('events.events-report', compact('events'));
-        $pdf->setPaper('a4', 'landscape');
-        $fileName = 'laporan-events-' . date('Y-m-d') . '.pdf';
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
 
-        return $pdf->download($fileName);
-    }
+        thead th {
+            background: #f5f5f5;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 1px solid #ccc;
+        }
 
-}
+        tbody tr {
+            border-bottom: 1px solid #e5e7eb; 
+        }
+
+        tbody td {
+            padding: 12px;
+            vertical-align: top;
+        }
+
+
+        .col-image {
+            width: 90px;
+        }
+
+        .col-image img {
+            width: 70px;
+            height: auto;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        .col-title {
+            width: 240px;
+            font-weight: 600;
+        }
+
+        .col-desc {
+            max-width: 420px;
+            color: #444;
+            line-height: 1.4;
+
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .col-center {
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .col-location {
+            max-width: 220px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-header">
+        <h1>Daftar Event</h1>
+        <p>Tanggal Cetak: {{ date('d-m-Y') }}</p>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Gambar</th>
+                    <th>Judul</th>
+                    <th>Deskripsi</th>
+                    <th>Kategori</th>
+                    <th>Tanggal</th>
+                    <th>Lokasi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @forelse ($events as $event)
+                    <tr>
+                        <td class="col-image">
+                            <img src="{{ public_path('img/' . $event->gambar) }}" style="width:70px;">
+                        </td>
+
+                        <td class="col-title">
+                            {{ $event->judul }}
+                        </td>
+
+                        <td class="col-desc">
+                            {{ $event->deskripsi }}
+                        </td>
+
+                        <td class="col-center">
+                            {{ $event->category->nama }}
+                        </td>
+
+                        <td class="col-center">
+                            {{ $event->tanggal_event }}
+                        </td>
+
+                        <td class="col-location">
+                            {{ $event->lokasi }}
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="6" style="text-align:center; padding:16px; color:#666;">
+                            Tidak ada data event
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+
+</body>
+
+</html>
