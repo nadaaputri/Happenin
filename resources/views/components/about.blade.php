@@ -21,7 +21,7 @@
     </div>
     <div class="flex justify-center">
         <div class="relative group">
-            <img src="/img/logo-happenin.png" alt="About Illustration" class="w-95 rounded-3xl shadow-lg group-hover:scale-105 transition duration-500">
+            <img src="/img/logo-happenin1.png" alt="About Illustration" class="w-95 rounded-3xl shadow-lg group-hover:scale-105 transition duration-500">
 
             <div class="absolute inset-0 bg-indigo-600/20 rounded-3xl opacity-0 group-hover:opacity-100 transition duration-500"></div>
         </div>
