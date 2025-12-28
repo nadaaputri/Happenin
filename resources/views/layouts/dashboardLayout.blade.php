@@ -31,6 +31,9 @@
                     {{ request()->routeIs('home') ? 'bg-indigo-800 text-white' : 'text-indigo-200 hover:text-white hover:bg-indigo-900' }}">
                         Landing page
                     </a>
+                    <a href="{{ route('dashboard.users.index') }}" class="flex items-center px-3 py-2 rounded-md text-sm font-medium transition duration-150 ease-in-out {{ request()->routeIs('users.index') ? 'bg-indigo-800 text-white' : 'text-indigo-200 hover:text-white hover:bg-indigo-900' }}">
+                        Kelola User
+                    </a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit"

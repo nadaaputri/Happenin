@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\User\EventController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\SearchController;
+use App\Http\Controllers\Admin\UserRoleController;
 
 
 // Route lainnya (Create Event)
@@ -87,6 +88,9 @@ Route::middleware(['auth', 'isAdmin'])
         Route::get('/{id}/edit', [AdminEventController::class, 'edit'])->name('edit');
         Route::put('/{id}', [AdminEventController::class, 'update'])->name('update');
         Route::delete('/{id}', [AdminEventController::class, 'destroy'])->name('destroy');
+    Route::get('/users', [UserRoleController::class, 'index'])->name('users.index');
+    // Route untuk update role
+    Route::put('/users/{id}/role', [UserRoleController::class, 'updateRole'])->name('users.update-role');
 });
 
 // Group request AJAX
