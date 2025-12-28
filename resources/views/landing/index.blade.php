@@ -12,7 +12,7 @@
         </section>
 
         {{-- ABOUT SECTION --}}
-        <section class="bg-gray-50 py-10 lg:px-20 mb-20">
+        <section class="bg-gray-50 py-10 lg:px-20 mb-10">
             <div class="container mx-auto">
                 @include('components.about')
             </div>
