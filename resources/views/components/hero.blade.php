@@ -6,7 +6,7 @@
     <div class="swiper mySwiper w-full h-full">
         <div class="swiper-wrapper">
             <div class="swiper-slide relative">
-                <img src="/img/hero1.png" 
+                <img src="/img/Hero.png" 
                      class="w-full h-full object-cover"
                      alt="Slide 1"> 
 
@@ -30,7 +30,7 @@
 
             <!-- Slide 2 -->
             <div class="swiper-slide relative">
-                <img src="/img/hero2.png" 
+                <img src="/img/Hero2.png" 
                      class="w-full h-full object-cover"
                      alt="Slide 2">
 

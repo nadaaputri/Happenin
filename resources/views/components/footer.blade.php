@@ -1,7 +1,7 @@
 <footer class="bg-gray-950 text-gray-300 pt-16 pb-8 border-t border-gray-800">
     <div class="container mx-auto px-4">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-16">
-            <!-- Branding -->
+
             <div class="space-y-6">
                 <a href="/" class="flex items-center gap-2 group">
                     <div class="bg-indigo-600 p-1.5 rounded-lg shadow-indigo-500/20 shadow-lg">
@@ -22,7 +22,6 @@
                 </div>
             </div>
 
-            <!-- Quick Links -->
             <div class="lg:pl-8">
                 <h4 class="text-white font-bold mb-6">Jelajahi</h4>
                 <ul class="space-y-4 text-sm">
@@ -33,7 +32,6 @@
                 </ul>
             </div>
 
-            <!-- Contact -->
             <div>
                 <h4 class="text-white font-bold mb-6">Pusat Bantuan</h4>
                 <ul class="space-y-4 text-sm">
