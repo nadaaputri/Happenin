@@ -31,7 +31,6 @@ class EventController extends Controller
         }
 
         // 2. Cek apakah Hari Libur Nasional dari API
-        // Gunakan static variable untuk cache sederhana dalam satu request
         static $holidays = null;
 
         if ($holidays === null) {

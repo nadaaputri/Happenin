@@ -3,7 +3,7 @@
 @section('title', $event->judul)
 
 @section('content')
-    <div class="container mx-auto px-4 py-10">
+    <div class="container mx-auto px-4 pt-10 pb-24">
 
         {{-- TOMBOL KEMBALI --}}
         <div class="mb-6">
@@ -44,7 +44,7 @@
                         {{ $event->judul }}
                     </h1>
 
-                    <div class="flex flex-col sm:flex-row gap-6 mb-8 pb-8 border-b border-gray-100">
+                    <div class="flex flex-col sm:flex-row gap-4 mb-8 pb-8 border-b border-gray-100">
                         {{-- TANGGAL --}}
                         <div class="flex items-start">
                             <div>
@@ -86,7 +86,7 @@
 
                     {{-- DESKRIPSI --}}
                     <div>
-                        <h3 class="text-lg font-bold text-gray-900 mb-2">Deskripsi</h3>
+                        <h3 class="text-xl font-bold text-gray-950 mb-1">Deskripsi</h3>
                         <div class="text-gray-600 leading-relaxed whitespace-pre-line">
                             {{ $event->deskripsi }}
                         </div>

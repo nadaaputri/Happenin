@@ -10,7 +10,7 @@
         <!-- 2. SEARCH FORM -->
         <form class="hidden md:flex items-center bg-gray-200 rounded-full px-4 py-1.5 grow max-w-md mx-8 group border border-transparent focus-within:border-indigo-300 focus-within:bg-white transition-all" action="/events" method="GET">
             <span class="text-gray-400">🔍</span>
-            <input type="text" id="search-input" name="search" placeholder="Cari event seru..." class="bg-transparent border-none focus:ring-0 text-sm w-full ml-2">
+            <input type="text" id="search-input" name="search" placeholder="Cari event seru..." class="bg-transparent border-none focus:ring-0 focus:outline-none text-sm w-full ml-2">
         </form>
 
         <!-- 3. NAV MENU & AUTH -->
