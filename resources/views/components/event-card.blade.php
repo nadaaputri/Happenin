@@ -26,7 +26,7 @@
             {{ \Carbon\Carbon::parse($event->tanggal_event)->translatedFormat('d F Y') }}
         </div>
 
-        {{-- Status Hari --}}
+        {{-- Status Info --}}
         <div class="mb-2">
             @if ($event->is_holiday)
                 <span class="text-xs px-2 py-1 rounded bg-red-100 text-red-600 font-semibold">

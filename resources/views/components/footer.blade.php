@@ -1,4 +1,4 @@
-<footer class="bg-gray-950 text-gray-300 pt-16 pb-8 border-t border-gray-800">
+<footer class="bg-gray-950 text-gray-300 pt-16 pb-8 border-t border-gray-800 mt-10">
     <div class="container mx-auto px-4">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-16">
 

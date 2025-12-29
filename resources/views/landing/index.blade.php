@@ -5,14 +5,14 @@
 @section('content')
     @if(!isset($category)) 
         {{-- HERO SECTION --}}
-        <section class="bg-gray-50 pt-4 pb-8 lg:px-20">
+        <section id="hero-banner" class="bg-gray-50 pt-4 pb-8 lg:px-20 mb-10">
             <div class="container mx-auto">
                 @include('components.hero')
             </div>
         </section>
 
         {{-- ABOUT SECTION --}}
-        <section class="bg-gray-50 py-10 lg:px-20 mb-10">
+        <section id="about" class="bg-gray-50 py-10 lg:px-20 mb-10">
             <div class="container mx-auto">
                 @include('components.about')
             </div>
@@ -22,7 +22,7 @@
     @endif
     
     {{-- KATEGORI --}}
-    <section class="bg-white py-30 lg:px-20">
+    <section id="category-menu" class="bg-white py-30 lg:px-20">
         <div class="container mx-auto">
             @include('components.category-card', ['categories' => $categories])
         </div>

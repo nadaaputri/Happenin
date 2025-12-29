@@ -2,7 +2,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 </head>
-<section id="hero-banner" class="relative w-full h-100 md:h-90 overflow-hidden rounded 2xl::">
+<section class="relative w-full h-100 md:h-90 overflow-hidden rounded 2xl::">
     <div class="swiper mySwiper w-full h-full">
         <div class="swiper-wrapper">
             <div class="swiper-slide relative">
@@ -10,7 +10,8 @@
                      class="w-full h-full object-cover"
                      alt="Slide 1"> 
 
-                <div class="absolute inset-0 bg-black/10"></div>
+                <div class="absolute inset-0 bg-black/10">
+                </div>
 
                 <div class="absolute inset-0 flex flex-col justify-center px-10 md:px-20 text-white max-w-xl">
                     <p class="uppercase tracking-widest text-sm mb-3">
@@ -23,7 +24,7 @@
 
                     <a href="#events-list"
                        class="bg-blue-600 hover:bg-blue-700 transition px-6 py-3 rounded-lg text-white font-semibold w-fit">
-                    Jelajahi Event
+                        Jelajahi Event
                     </a>
                 </div>
             </div>
@@ -34,7 +35,8 @@
                      class="w-full h-full object-cover"
                      alt="Slide 2">
 
-                <div class="absolute inset-0 bg-black/10"></div>
+                <div class="absolute inset-0 bg-black/10">
+                </div>
 
                 <div class="absolute inset-0 flex flex-col justify-center px-10 md:px-20 text-white max-w-xl">
                     <p class="uppercase tracking-widest text-sm mb-3">

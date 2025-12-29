@@ -15,11 +15,6 @@ Route::get('/', [EventController::class, 'index'])->name('home');
 // Detail & Kategori Event
 Route::get('/event/{id}', [EventController::class, 'show'])->name('events.show');
 Route::get('/category/{slug}', [EventController::class, 'byCategory'])->name('events.byCategory');
-// Route View Statis (Jika masih diperlukan)
-Route::view('/events', 'events.index');
-Route::view('/events/create', 'events.create');
-Route::view('/events/1/edit', 'events.edit');
-
 
 // Authentication Routes
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
@@ -48,7 +43,7 @@ Route::middleware(['auth', 'isAdmin'])
         
         // Fitur Tambahan Admin
         Route::get('/events/download-pdf', [AdminEventController::class, 'downloadPdf'])
-            ->name('events.download-pdf'); // Mengikuti struktur name dashboard.
+            ->name('events.download-pdf'); 
         
         // Manajemen User
         Route::get('/users', [UserRoleController::class, 'index'])->name('users.index');
