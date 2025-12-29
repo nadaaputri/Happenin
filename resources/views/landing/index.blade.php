@@ -1,0 +1,74 @@
+@extends('layouts.app')
+
+@section('title', 'Temukan Event Berikutnya')
+
+@section('content')
+    @if(!isset($category)) 
+        {{-- HERO SECTION --}}
+        <section id="hero-banner" class="bg-gray-50 pt-4 pb-8 lg:px-20 mb-10">
+            <div class="container mx-auto">
+                @include('components.hero')
+            </div>
+        </section>
+
+        {{-- ABOUT SECTION --}}
+        <section id="about" class="bg-gray-50 py-10 lg:px-20 mb-10">
+            <div class="container mx-auto">
+                @include('components.about')
+            </div>
+        </section>
+    @else
+        <div class="bg-gray-50 pt-8"></div>
+    @endif
+    
+    {{-- KATEGORI --}}
+    <section id="category-menu" class="bg-white py-30 lg:px-20">
+        <div class="container mx-auto">
+            @include('components.category-card', ['categories' => $categories])
+        </div>
+    </section>
+
+    {{--  EVENT POPULER --}}
+    <section id="events-list" class="bg-gray-50 py-20 lg:px-20">
+        <div class="container mx-auto">
+            <div class="text-center mb-10">
+                @if (isset($category))
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">
+                        Kategori <span class="text-indigo-600 capitalize">{{ $category->nama }}</span>
+                    </h2>
+                    <p class="text-gray-500 mt-2 text-lg">Menampilkan semua event dalam kategori {{ strtolower($category->nama) }}</p>
+                @else
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">
+                        Event Populer <span class="text-indigo-600">di Dekat Anda</span>
+                    </h2>
+                    <p class="text-gray-500 mt-2 text-lg">Jangan lewatkan acara-acara menarik terbaru</p>
+                @endif
+            </div>
+
+            <div id="events-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                @forelse ($events as $event)
+                    @include('components.event-card', ['event' => $event])
+                @empty
+                    <div class="col-span-full text-center py-12">
+                        <div class="bg-gray-100 rounded-xl p-8 inline-block">
+                            <span class="text-4xl">😔</span>
+                            <p class="text-gray-500 text-lg mt-2">Belum ada event untuk kategori ini.</p>
+                        </div>
+                    </div>
+                @endforelse 
+            </div>
+            
+            @if (isset($category))
+                <a href="{{ route('home') }}" 
+                    class="inline-flex items-center px-5 py-2.5 bg-white border border-gray-300 rounded-lg font-semibold text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 hover:border-indigo-300 transition shadow-sm mt-5">
+                        Kembali ke Beranda
+                    </a>                
+            @endif
+                
+            {{-- Pagination --}}
+            <div id="pagination-container" class="mt-6">
+                {{ $events->appends(request()->query())->links() }}
+            </div>
+        </div>
+    </section>
+@endsection
