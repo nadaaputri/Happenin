@@ -23,6 +23,16 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
+        if (keyword.length > 0) {
+            // Scroll otomatis ke daftar event saat mulai mengetik
+            const eventsList = document.getElementById("events-list");
+            if (eventsList) {
+                const navHeight = 80; 
+                const top = eventsList.getBoundingClientRect().top + window.pageYOffset - navHeight;
+                window.scrollTo({ top, behavior: 'smooth' });
+            }
+        }
+
         timeout = setTimeout(() => {
             fetchEvents(keyword);
         }, 500);
@@ -75,7 +85,7 @@ document.addEventListener("DOMContentLoaded", function () {
                                             : '<span class="text-xs px-2 py-1 rounded bg-green-100 text-green-600 font-semibold">Hari Kerja</span>'
                                     }
                                 </div>
-                                <h4 class="text-lg font-bold text-gray-900 mb-2 line-clamp-2 leading-tight min-h-[3rem]">
+                                <h4 class="text-xl font-bold text-gray-900 mb-2 line-clamp-2 leading-tight min-h-[3rem]">
                                     ${event.judul}
                                 </h4>
                                 <p class="text-sm text-gray-500 mb-4 flex items-center">
@@ -93,7 +103,7 @@ document.addEventListener("DOMContentLoaded", function () {
                                 </p>
                                 <div class="mt-auto pt-4 border-t border-gray-100">
                                     <a href="/event/${event.id}" 
-                                       class="block w-full text-center bg-transparent border border-blue-600 text-blue-600 font-semibold py-2 px-4 rounded hover:bg-blue-600 hover:text-white transition-all duration-300">
+                                       class="block w-full text-center bg-transparent border border-indigo-600 text-indigo-600 font-semibold py-2 px-4 rounded hover:bg-indigo-600 hover:text-white transition-all duration-300">
                                         Lihat Detail
                                     </a>
                                 </div>

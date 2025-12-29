@@ -14,11 +14,11 @@
 
                 <div class="absolute inset-0 flex flex-col justify-center px-10 md:px-20 text-white max-w-xl">
                     <p class="uppercase tracking-widest text-sm mb-3">
-                        Ini Waktunya Hiburan
+                        Temukan Event Seru
                     </p>
 
                     <h2 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">
-                        Buat Ini Terkesan
+                        Ciptakan Momen Tak Terlupakan.
                     </h2>
 
                     <a href="#events-list"
@@ -38,14 +38,14 @@
 
                 <div class="absolute inset-0 flex flex-col justify-center px-10 md:px-20 text-white max-w-xl">
                     <p class="uppercase tracking-widest text-sm mb-3">
-                        Event Terbaru
+                        Jelajahi Event
                     </p>
 
                     <h2 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">
-                        Temukan Pengalaman Baru
+                        Nikmati Pengalaman                
                     </h2>
 
-                    <a href="#"
+                    <a href="#events-list"
                        class="bg-blue-600 hover:bg-blue-700 transition px-6 py-3 rounded-lg text-white font-semibold w-fit">
                        Jelajahi Event
                     </a>

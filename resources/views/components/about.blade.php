@@ -7,12 +7,10 @@
         </h2>
         
         <p class="text-gray-600 text-lg leading-relaxed">
-            Kami adalah platform pencari event yang dibuat untuk memudahkanmu menemukan hiburan terbaik, dari konser, workshop, hingga kegiatan komunitas. Semua dibuat dengan desain yang modern, cepat, dan mudah digunakan.
-        </p>
+Kami adalah platform informasi event yang menghadirkan berbagai acara menarik dari beragam kategori seperti hiburan, bisnis, edukasi, olahraga, sosial, dan amal. Website ini dirancang untuk memudahkan pengunjung menemukan event sesuai minat mereka dengan informasi yang jelas dan terpercaya. Kami percaya setiap event adalah pengalaman berharga yang layak untuk dibagikan dan dirayakan bersama. ✨🎉        </p>
 
         <p class="text-gray-600 text-lg leading-relaxed">
-            Misi kami adalah menghubungkan orang-orang dengan pengalaman yang berarti melalui teknologi dan tampilan antarmuka yang menarik.
-        </p>
+Melalui platform ini, kami ingin menjadi jembatan antara penyelenggara event dan para pencari pengalaman seru.        </p>
         
         <a href="#events-list"
         class="inline-block px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-lg rounded-xl transition">

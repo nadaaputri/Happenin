@@ -5,7 +5,7 @@
 @section('content')
     @if(!isset($category)) 
         {{-- HERO SECTION --}}
-        <section class="bg-gray-50 py-8 lg:px-20">
+        <section class="bg-gray-50 pt-4 pb-8 lg:px-20">
             <div class="container mx-auto">
                 @include('components.hero')
             </div>
