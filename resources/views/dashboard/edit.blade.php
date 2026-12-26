@@ -53,7 +53,7 @@
             <label class="block mb-1 font-medium">Tanggal</label>
             <input type="date"
                    name="tanggal_event"
-                   value="{{ old('tanggal_event', $event->tanggal_event) }}"
+                   value="{{ old('tanggal_event', $event->tanggal_event ? \Carbon\Carbon::parse($event->tanggal_event)->format('Y-m-d') : '') }}"
                    class="w-full border rounded px-3 py-2">
         </div>
 
