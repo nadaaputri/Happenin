@@ -64,24 +64,24 @@ class AdminEventCrudTest extends AdminEventTestCase
     }
 
     public function test_hapus_event_tanpa_gambar_berhasil(): void
-{
-    $event = $this->buatEvent();
+    {
+        $event = $this->buatEvent();
 
-    $this->actingAs($this->admin)->delete(route('dashboard.destroy', $event->id))
-        ->assertRedirect(route('dashboard.index'));
+        $this->actingAs($this->admin)->delete(route('dashboard.destroy', $event->id))
+            ->assertRedirect(route('dashboard.index'));
 
-    $this->assertDatabaseMissing('events', ['id' => $event->id]);
-}
+        $this->assertDatabaseMissing('events', ['id' => $event->id]);
+    }
 
-public function test_ubah_event_tanpa_gambar_bisa_menambah_gambar(): void
-{
-    $event = $this->buatEvent();
-    $data = $this->dataEvent(['gambar' => UploadedFile::fake()->image('baru.png')]);
+    public function test_ubah_event_tanpa_gambar_bisa_menambah_gambar(): void
+    {
+        $event = $this->buatEvent();
+        $data = $this->dataEvent(['gambar' => UploadedFile::fake()->image('baru.png')]);
 
-    $this->actingAs($this->admin)->put(route('dashboard.update', $event->id), $data)
-        ->assertRedirect(route('dashboard.index'));
+        $this->actingAs($this->admin)->put(route('dashboard.update', $event->id), $data)
+            ->assertRedirect(route('dashboard.index'));
 
-    $this->assertStringEndsWith('_baru.png', $event->refresh()->gambar);
-    $this->assertFileExists(public_path('img/'.$event->gambar));
-}
+        $this->assertStringEndsWith('_baru.png', $event->refresh()->gambar);
+        $this->assertFileExists(public_path('img/'.$event->gambar));
+    }
 }
