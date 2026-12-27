@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use App\Models\Event;
 use App\Models\Category;
 use Illuminate\Support\Facades\Auth;
@@ -41,16 +42,9 @@ class EventController extends Controller
             'gambar.max'   => 'Ukuran gambar maksimal 5 MB.',
         ]);
 
-
-
-        // upload gambar jika ada
-        $gambarPath = null;
-        if ($request->hasFile('gambar')) {
-            $file = $request->file('gambar');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('img'), $filename);
-            $gambarPath = $filename;
-        }
+        $gambarPath = $request->hasFile('gambar')
+            ? $this->simpanGambar($request->file('gambar'))
+            : null;
 
         Event::create([
             'user_id'       => Auth::id(), 
@@ -88,20 +82,9 @@ class EventController extends Controller
             'gambar.max'      => 'Ukuran gambar tidak boleh lebih dari 5MB.', 
         ]);
 
-        //upload gambar baru
-        if($request->hasFile('gambar')) {
-            if($event->gambar) {
-                // hapus gambar lama di public/img
-                $oldPath = public_path('img/' . $event->gambar);
-                if (File::exists($oldPath)) {
-                    File::delete($oldPath);
-                }
-            }
-
-            $file = $request->file('gambar');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('img'), $filename);
-            $event->gambar = $filename;
+        if ($request->hasFile('gambar')) {
+            $this->hapusGambar($event->gambar);
+            $event->gambar = $this->simpanGambar($request->file('gambar'));
         }
 
         $event->update([
@@ -119,16 +102,9 @@ class EventController extends Controller
     public function destroy($id)
     {
         $event = Event::findOrFail($id);
-        
-        //hapus gambar
-        if($event->gambar) {
-            $gambarPath = public_path('img/' . $event->gambar);
-            if (File::exists($gambarPath)) {
-                File::delete($gambarPath);
-            }
-        }
-
+        $this->hapusGambar($event->gambar);
         $event->delete();
+
         return redirect()->route('dashboard.index')->with('success', 'Event berhasil dihapus');
     }
 
@@ -141,6 +117,26 @@ class EventController extends Controller
         $fileName = 'laporan-events-' . date('Y-m-d') . '.pdf';
 
         return $pdf->download($fileName);
+    }
+
+    private function simpanGambar(UploadedFile $file): string
+    {
+        $filename = time() . '_' . $file->getClientOriginalName();
+        $file->move(public_path('img'), $filename);
+
+        return $filename;
+    }
+
+    private function hapusGambar(?string $gambar): void
+    {
+        if (! $gambar) {
+            return;
+        }
+
+        $path = public_path('img/' . $gambar);
+        if (File::exists($path)) {
+            File::delete($path);
+        }
     }
 
 }
