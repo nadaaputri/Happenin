@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Requests\EventRequest;
 use Illuminate\Http\UploadedFile;
 use App\Models\Event;
 use App\Models\Category;
@@ -27,27 +27,14 @@ class EventController extends Controller
         return view('dashboard.create', compact('categories'));
     }
 
-    public function store(Request $request)
+    public function store(EventRequest $request)
     {
-        $request->validate([
-            'judul'         => 'required|string|max:100',
-            'deskripsi'     => 'required',
-            'tanggal_event' => 'required|date',
-            'lokasi'        => 'required|max:255',
-            'category_id'   => 'required|exists:categories,id',
-            'gambar'        => 'nullable|image|mimes:jpg,jpeg,png|max:5120',
-        ], [
-            'gambar.image' => 'File yang diupload harus berupa gambar.',
-            'gambar.mimes' => 'Format gambar harus JPG atau PNG.',
-            'gambar.max'   => 'Ukuran gambar maksimal 5 MB.',
-        ]);
-
         $gambarPath = $request->hasFile('gambar')
             ? $this->simpanGambar($request->file('gambar'))
             : null;
 
         Event::create([
-            'user_id'       => Auth::id(), 
+            'user_id'       => Auth::id(),
             'category_id'   => $request->category_id,
             'judul'         => $request->judul,
             'deskripsi'     => $request->deskripsi,
@@ -66,21 +53,9 @@ class EventController extends Controller
         return view('dashboard.edit', compact('event', 'categories'));
     }
 
-    public function update(Request $request, $id)
+    public function update(EventRequest $request, $id)
     {
         $event = Event::findOrFail($id);
-        
-        $request->validate([
-            'judul'         => 'required|string|max:100',
-            'deskripsi'     => 'required',
-            'tanggal_event' => 'required|date',
-            'lokasi'        => 'required|max:255',
-            'category_id'   => 'required|exists:categories,id',
-            'gambar'        => 'nullable|image|mimes:jpg,jpeg,png|max:5120',
-        ], [
-            'gambar.uploaded' => 'Gagal mengunggah gambar. Pastikan ukuran file tidak melebihi batas upload server (cek php.ini, default biasanya 2MB).',
-            'gambar.max'      => 'Ukuran gambar tidak boleh lebih dari 5MB.', 
-        ]);
 
         if ($request->hasFile('gambar')) {
             $this->hapusGambar($event->gambar);
@@ -96,7 +71,6 @@ class EventController extends Controller
         ]);
 
         return redirect()->route('dashboard.index')->with('success', 'Event berhasil diperbarui');
-        
     }
 
     public function destroy($id)
