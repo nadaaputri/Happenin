@@ -62,4 +62,26 @@ class AdminEventCrudTest extends AdminEventTestCase
             ->assertOk()
             ->assertHeader('content-type', 'application/pdf');
     }
+
+    public function test_hapus_event_tanpa_gambar_berhasil(): void
+{
+    $event = $this->buatEvent();
+
+    $this->actingAs($this->admin)->delete(route('dashboard.destroy', $event->id))
+        ->assertRedirect(route('dashboard.index'));
+
+    $this->assertDatabaseMissing('events', ['id' => $event->id]);
+}
+
+public function test_ubah_event_tanpa_gambar_bisa_menambah_gambar(): void
+{
+    $event = $this->buatEvent();
+    $data = $this->dataEvent(['gambar' => UploadedFile::fake()->image('baru.png')]);
+
+    $this->actingAs($this->admin)->put(route('dashboard.update', $event->id), $data)
+        ->assertRedirect(route('dashboard.index'));
+
+    $this->assertStringEndsWith('_baru.png', $event->refresh()->gambar);
+    $this->assertFileExists(public_path('img/'.$event->gambar));
+}
 }
