@@ -8,11 +8,16 @@ class NullableImageDashboardPdfTest extends AdminEventTestCase
     {
         $this->buatEvent(null);
 
-        $this->actingAs($this->admin)
+        $response = $this->actingAs($this->admin)
             ->get(route('dashboard.index'))
-            ->assertOk()
-            ->assertSee('No Image')
-            ->assertDontSee('class="w-24 h-24 object-cover"', false);
+            ->assertOk();
+
+        $this->assertSame(
+            1,
+            preg_match('/<tbody id="dashboard-table-body">([\s\S]*?)<\/tbody>/', $response->getContent(), $matches)
+        );
+        $this->assertStringContainsString('No Image', $matches[1]);
+        $this->assertStringNotContainsString('<img', $matches[1]);
     }
 
     public function test_dashboard_tetap_menampilkan_gambar_saat_event_punya_gambar(): void
