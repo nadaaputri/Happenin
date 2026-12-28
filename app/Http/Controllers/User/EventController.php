@@ -48,7 +48,6 @@ class EventController extends Controller
     public function byCategory($slug)
     {
         $categories = Category::all();
-
         $category = Category::where('slug', $slug)->firstOrFail();
 
         $events = Event::with('category')
@@ -56,13 +55,9 @@ class EventController extends Controller
             ->latest()
             ->paginate(6);
 
-        $events->getCollection()->transform(function ($event) {
-            $event->is_holiday = $this->isHoliday(
-                Carbon::parse($event->tanggal_event)->format('Y-m-d')
-            );
-            return $event;
-        });
-
+        $events->getCollection()->transform(
+            fn($event) => $this->holidayService->tandaiLibur($event)
+        );
         $events->appends(['category' => $slug]);
 
         return view('landing.index', compact('events', 'categories', 'category'));
