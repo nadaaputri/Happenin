@@ -27,10 +27,21 @@ class EditEventDateFormatTest extends AdminEventTestCase
             'tanggal_event' => '2027-01-15 14:30:00',
         ]));
 
+        $editUrl = route('dashboard.edit', $event->id);
+
         $this->actingAs($this->admin)
-            ->withSession(['_old_input' => ['tanggal_event' => '2027-02-20']])
-            ->get(route('dashboard.edit', $event->id))
+            ->from($editUrl)
+            ->put(route('dashboard.update', $event->id), $this->dataEvent([
+                'judul' => '',
+                'tanggal_event' => '2027-02-20',
+            ]))
+            ->assertRedirect($editUrl)
+            ->assertSessionHasErrors('judul');
+
+        $this->actingAs($this->admin)
+            ->get($editUrl)
             ->assertOk()
-            ->assertSee('value="2027-02-20"', false);
+            ->assertSee('value="2027-02-20"', false)
+            ->assertDontSee('value="2027-01-15"', false);
     }
 }
