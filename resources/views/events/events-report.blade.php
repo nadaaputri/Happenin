@@ -122,7 +122,11 @@
                 @forelse ($events as $event)
                     <tr>
                         <td class="col-image">
-                            <img src="{{ public_path('img/' . $event->gambar) }}" style="width:70px;">
+                            @if($event->gambar)
+                                <img src="{{ public_path('img/' . $event->gambar) }}" style="width:70px;">
+                            @else
+                                <span style="color:#9ca3af;">No Image</span>
+                            @endif
                         </td>
 
                         <td class="col-title">
