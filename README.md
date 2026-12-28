@@ -7,6 +7,17 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Konfigurasi Lingkungan (.env)
+
+Jika Anda baru menyalin `.env` dari `.env.example`, konfigurasi locale dan timezone sudah otomatis terisi. Namun, bagi setiap anggota tim yang **sudah memiliki file `.env` lokal sebelumnya**, wajib memperbarui file `.env` masing-masing dengan nilai berikut karena `.env` tidak dilacak oleh Git:
+
+```dotenv
+APP_TIMEZONE=Asia/Jakarta
+APP_LOCALE=id
+```
+
+Setelah memperbarui `.env`, jalankan `php artisan config:clear` apabila cache konfigurasi sempat diaktifkan agar format tanggal (`translatedFormat`) dan zona waktu aplikasi berjalan sesuai.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

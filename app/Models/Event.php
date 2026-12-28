@@ -21,7 +21,7 @@ class Event extends Model
         'gambar',
     ];
     protected $guarded = ['id'];
-    protected $with = ['category', 'user'];
+    protected $with = ['category'];
 
     
     public function category()

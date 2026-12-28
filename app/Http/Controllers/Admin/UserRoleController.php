@@ -19,6 +19,10 @@ class UserRoleController extends Controller
     // Mengupdate Role User
     public function updateRole(Request $request, $id)
     {
+        $request->validate([
+            'role' => 'required|in:admin,user',
+        ]);
+
         $user = User::findOrFail($id);
         if ($user->id == Auth::id()) {
             return back()->with('error', 'Anda tidak dapat mengubah role akun Anda sendiri.');

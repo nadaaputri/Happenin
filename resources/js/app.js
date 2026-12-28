@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", function () {
             '<div class="col-span-full text-center py-10 text-gray-500">Mencari event...</div>';
         if (paginationContainer) paginationContainer.style.display = "none";
 
-        fetch(`/ajax/search?keyword=${keyword}`)
+        fetch(`/ajax/search?keyword=${encodeURIComponent(keyword)}`)
             .then((response) => response.json())
             .then((data) => {
                 let html = "";
@@ -166,7 +166,7 @@ document.addEventListener("DOMContentLoaded", function () {
             </tr>`;
 
         // Panggil Route AJAX Admin yang sudah Anda buat di web.php
-        fetch(`/ajax/admin/search?keyword=${keyword}`)
+        fetch(`/ajax/admin/search?keyword=${encodeURIComponent(keyword)}`)
             .then((response) => response.json())
             .then((data) => {
                 let html = "";
