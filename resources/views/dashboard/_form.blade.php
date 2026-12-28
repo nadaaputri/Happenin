@@ -51,10 +51,10 @@
 <div class="mb-4">
     <label class="block mb-1 font-medium">Upload Gambar</label>
 
-    @if ($event?->gambar)
+    @if ($event?->image_url)
         <div class="mb-2">
             <p class="text-sm text-gray-500 mb-1">Gambar Saat Ini:</p>
-            <img src="{{ asset('img/' . $event->gambar) }}" alt="Current Image" class="w-32 h-32 object-cover rounded shadow">
+            <img src="{{ $event->image_url }}" alt="Current Image" class="w-32 h-32 object-cover rounded shadow">
         </div>
     @endif
 
