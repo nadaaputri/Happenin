@@ -28,4 +28,39 @@ class HolidayServiceTest extends TestCase
 
         $this->assertFalse((new HolidayService())->isHoliday('2027-01-19'));
     }
+
+    private function liburContoh(): array
+    {
+        return [['holiday_date' => '2027-01-19', 'is_national_holiday' => true]];
+    }
+
+    public function test_respons_sukses_disimpan_selama_satu_hari(): void
+    {
+        $this->travelTo('2027-01-05');
+        Http::fake(['*' => Http::response($this->liburContoh())]);
+
+        for ($i = 0; $i < 10; $i++) {
+            $this->assertTrue((new HolidayService())->isHoliday('2027-01-19'));
+        }
+        Http::assertSentCount(1);
+
+        $this->travelTo('2027-01-06 01:00');
+        (new HolidayService())->isHoliday('2027-01-19');
+        Http::assertSentCount(2);
+    }
+
+    public function test_respons_gagal_atau_kosong_tidak_disimpan(): void
+    {
+        Http::fake([
+            '*' => Http::sequence()
+                ->pushStatus(500)
+                ->push([])
+                ->push($this->liburContoh())
+        ]);
+
+        $this->assertFalse((new HolidayService())->isHoliday('2027-01-19'));
+        $this->assertFalse((new HolidayService())->isHoliday('2027-01-19'));
+        $this->assertTrue((new HolidayService())->isHoliday('2027-01-19'));
+        Http::assertSentCount(3);
+    }
 }

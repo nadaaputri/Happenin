@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Event;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Cache;
 
 class HolidayService
 {
@@ -40,17 +41,27 @@ class HolidayService
 
     private function ambilLibur(): array
     {
-        if ($this->holidays !== null) {
-            return $this->holidays;
-        }
+        return $this->holidays ??= $this->muatLibur(now()->year);
+    }
+
+    private function muatLibur(int $tahun): array
+    {
+        $kunci = "hari_libur_{$tahun}";
 
         try {
-            $response = Http::get(self::API_URL);
-            $this->holidays = $response->successful() ? (array) $response->json() : [];
-        } catch (\Exception $e) {
-            $this->holidays = [];
-        }
+            if ($tersimpan = Cache::get($kunci)) {
+                return $tersimpan;
+            }
 
-        return $this->holidays;
+            $response = Http::timeout(5)->get(self::API_URL, ['year' => $tahun]);
+            $libur = $response->successful() ? (array) $response->json() : [];
+            if (isset($libur[0]['holiday_date'])) {
+                Cache::put($kunci, $libur, now()->addDay());
+            }
+
+            return $libur;
+        } catch (\Exception $e) {
+            return [];
+        }
     }
 }
