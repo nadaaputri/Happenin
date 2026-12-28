@@ -59,7 +59,11 @@
                 @forelse ($events as $event)
                 <tr class="border-t">
                     <td class="p-3">
-                        <img src="{{ asset('img/' . $event->gambar) }}" alt="{{ $event->judul }}" class="w-24 h-24 object-cover">
+                        @if($event->gambar)
+                            <img src="{{ asset('img/' . $event->gambar) }}" alt="{{ $event->judul }}" class="w-24 h-24 object-cover">
+                        @else
+                            <span class="text-gray-400">No Image</span>
+                        @endif
                     </td>
                     <td class="p-3">{{ $event->judul }}</td>
                     <td class="p-3 text-center max-w-xs">
