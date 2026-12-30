@@ -111,12 +111,4 @@
         {{ $events->links() }}
     </div>
 </div>
-
-<script>
-function confirmDelete() {
-    if (confirm('Yakin ingin menghapus?')) {
-        alert('Form delete dikirim (dummy)');
-    }
-}
-</script>
 @endsection

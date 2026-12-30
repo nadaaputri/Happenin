@@ -2,7 +2,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 </head>
-<section class="relative w-full h-100 md:h-90 overflow-hidden rounded 2xl::">
+<section class="relative w-full h-100 md:h-90 overflow-hidden rounded">
     <div class="swiper mySwiper w-full h-full">
         <div class="swiper-wrapper">
             <div class="swiper-slide relative">
