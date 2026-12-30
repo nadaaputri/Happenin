@@ -57,16 +57,16 @@ class HolidayService
 
     private function muatLibur(int $tahun): array
     {
-        $kunci = "hari_libur_{$tahun}";
+        $url = trim((string) config('services.harilibur.url'));
+        if ($url === '') {
+            return [];
+        }
+
+        $kunci = 'hari_libur_' . md5($url) . "_{$tahun}";
 
         try {
             if ($tersimpan = Cache::get($kunci)) {
                 return $tersimpan;
-            }
-
-            $url = (string) config('services.harilibur.url');
-            if ($url === '') {
-                return [];
             }
 
             $timeout = max(1, (int) config('services.harilibur.timeout'));

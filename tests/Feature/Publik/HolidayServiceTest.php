@@ -147,4 +147,27 @@ class HolidayServiceTest extends TestCase
         $this->assertTrue((new HolidayService())->isHoliday('2027-01-19'));
         Http::assertSentCount(2);
     }
+
+    public function test_ganti_url_tidak_menggunakan_cache_dari_url_lama(): void
+    {
+        Http::preventStrayRequests();
+        Http::fake([
+            'mock-lama.test/api*' => Http::response([
+                ['holiday_date' => '2027-01-19', 'is_national_holiday' => true],
+            ]),
+            'mock-baru.test/api*' => Http::response([
+                ['holiday_date' => '2027-01-20', 'is_national_holiday' => true],
+            ]),
+        ]);
+
+        config()->set('services.harilibur.url', 'https://mock-lama.test/api');
+        $this->assertTrue((new HolidayService())->isHoliday('2027-01-19'));
+        $this->assertFalse((new HolidayService())->isHoliday('2027-01-20'));
+        Http::assertSentCount(1);
+
+        config()->set('services.harilibur.url', 'https://mock-baru.test/api');
+        $this->assertFalse((new HolidayService())->isHoliday('2027-01-19'));
+        $this->assertTrue((new HolidayService())->isHoliday('2027-01-20'));
+        Http::assertSentCount(2);
+    }
 }
