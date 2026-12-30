@@ -29,7 +29,7 @@ class HolidayService
 
         foreach ($this->ambilLibur($tanggal->year) as $holiday) {
             if (
-                ($holiday['holiday_date'] ?? null) === $tanggal->format('Y-m-d')
+                $this->normalisasiTanggal($holiday['holiday_date'] ?? null) === $tanggal->format('Y-m-d')
                 && ($holiday['is_national_holiday'] ?? null) === true
             ) {
                 return true;
@@ -37,6 +37,19 @@ class HolidayService
         }
 
         return false;
+    }
+
+    private function normalisasiTanggal(mixed $tanggal): ?string
+    {
+        if (!is_string($tanggal) || trim($tanggal) === '') {
+            return null;
+        }
+
+        try {
+            return Carbon::parse($tanggal)->format('Y-m-d');
+        } catch (\Exception $e) {
+            return null;
+        }
     }
 
     private function ambilLibur(int $tahun): array
