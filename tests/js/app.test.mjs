@@ -18,6 +18,9 @@ globalThis.document = {
     querySelector() {
         return null;
     },
+    querySelectorAll() {
+        return [];
+    },
 };
 
 const { escapeHtml, renderEventCard, renderAdminRow } = await import(
@@ -204,17 +207,21 @@ test("fetchEvents dan fetchAdminEvents meng-escape keyword saat hasil kosong", a
     const xssKeyword = `<img src=x onerror=alert(1)>`;
     const eventsContainer = { innerHTML: "awal" };
     const dashboardTableBody = { innerHTML: "awal" };
+    const publicListeners = [];
     const listeners = {};
 
-    globalThis.document.getElementById = (id) => {
-        if (id === "search-input") {
-            return {
+    globalThis.document.querySelectorAll = (selector) => {
+        if (selector === ".js-search-input") {
+            return [0, 1].map(() => ({
                 value: xssKeyword,
                 addEventListener(ev, fn) {
-                    listeners.public = fn;
+                    if (ev === "keyup") publicListeners.push(fn);
                 },
-            };
+            }));
         }
+        return [];
+    };
+    globalThis.document.getElementById = (id) => {
         if (id === "events-container") return eventsContainer;
         if (id === "dashboard-search-input") {
             return {
@@ -244,7 +251,8 @@ test("fetchEvents dan fetchAdminEvents meng-escape keyword saat hasil kosong", a
     };
     try {
         domListeners.forEach((cb) => cb());
-        listeners.public.call({ value: xssKeyword });
+        assert.equal(publicListeners.length, 2);
+        publicListeners[0].call({ value: xssKeyword });
         listeners.admin.call({ value: xssKeyword });
         await new Promise((r) => origSetTimeout(r, 20));
     } finally {
