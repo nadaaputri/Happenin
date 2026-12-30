@@ -35,7 +35,9 @@ class EventController extends Controller
                 $query->where('category_id', $category->id);
             }
         }
-
+        if ($request->filled('search')) {
+            $query->where('judul', 'like', '%' . $request->search . '%');
+        }
         $events = $query->paginate(9)->appends($request->query());
 
         $events->getCollection()->transform(

@@ -29,7 +29,7 @@ class SearchController extends Controller
         $query = $request->get('keyword');
         $events = Event::with('category')
             ->where('judul', 'LIKE', "%{$query}%")
-            ->where('tanggal_event', '>=', now())
+            ->where('tanggal_event', '>=', today())
             ->limit(6)
             ->get();
 
