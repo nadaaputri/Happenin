@@ -5,12 +5,13 @@ namespace App\Services;
 use App\Models\Event;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Cache;
 
 class HolidayService
 {
     private const API_URL = 'https://api-harilibur.vercel.app/api';
 
-    private ?array $holidays = null;
+    private array $holidays = [];
 
     public function tandaiLibur(Event $event): Event
     {
@@ -26,7 +27,7 @@ class HolidayService
             return true;
         }
 
-        foreach ($this->ambilLibur() as $holiday) {
+        foreach ($this->ambilLibur($tanggal->year) as $holiday) {
             if (
                 ($holiday['holiday_date'] ?? null) === $tanggal->format('Y-m-d')
                 && ($holiday['is_national_holiday'] ?? null) === true
@@ -38,19 +39,29 @@ class HolidayService
         return false;
     }
 
-    private function ambilLibur(): array
+    private function ambilLibur(int $tahun): array
     {
-        if ($this->holidays !== null) {
-            return $this->holidays;
-        }
+        return $this->holidays[$tahun] ??= $this->muatLibur($tahun);
+    }
+
+    private function muatLibur(int $tahun): array
+    {
+        $kunci = "hari_libur_{$tahun}";
 
         try {
-            $response = Http::get(self::API_URL);
-            $this->holidays = $response->successful() ? (array) $response->json() : [];
-        } catch (\Exception $e) {
-            $this->holidays = [];
-        }
+            if ($tersimpan = Cache::get($kunci)) {
+                return $tersimpan;
+            }
 
-        return $this->holidays;
+            $response = Http::timeout(5)->get(self::API_URL, ['year' => $tahun]);
+            $libur = $response->successful() ? (array) $response->json() : [];
+            if (isset($libur[0]['holiday_date'])) {
+                Cache::put($kunci, $libur, now()->addDay());
+            }
+
+            return $libur;
+        } catch (\Exception $e) {
+            return [];
+        }
     }
 }
