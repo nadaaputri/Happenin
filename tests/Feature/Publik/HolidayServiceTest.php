@@ -63,4 +63,21 @@ class HolidayServiceTest extends TestCase
         $this->assertTrue((new HolidayService())->isHoliday('2027-01-19'));
         Http::assertSentCount(3);
     }
+
+    public function test_tahun_libur_mengikuti_tanggal_event(): void
+    {
+        $this->travelTo('2026-12-30');
+        Http::fake([
+            '*year=2026' => Http::response([
+                ['holiday_date' => '2026-12-25', 'is_national_holiday' => true],
+            ]),
+            '*year=2027' => Http::response($this->liburContoh()),
+        ]);
+        $service = new HolidayService();
+
+        $this->assertTrue($service->isHoliday('2027-01-19'));
+        $this->assertTrue($service->isHoliday('2026-12-25'));
+        $this->assertFalse($service->isHoliday('2027-01-20'));
+        Http::assertSentCount(2);
+    }
 }

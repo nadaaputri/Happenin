@@ -11,7 +11,7 @@ class HolidayService
 {
     private const API_URL = 'https://api-harilibur.vercel.app/api';
 
-    private ?array $holidays = null;
+    private array $holidays = [];
 
     public function tandaiLibur(Event $event): Event
     {
@@ -27,7 +27,7 @@ class HolidayService
             return true;
         }
 
-        foreach ($this->ambilLibur() as $holiday) {
+        foreach ($this->ambilLibur($tanggal->year) as $holiday) {
             if (
                 ($holiday['holiday_date'] ?? null) === $tanggal->format('Y-m-d')
                 && ($holiday['is_national_holiday'] ?? null) === true
@@ -39,9 +39,9 @@ class HolidayService
         return false;
     }
 
-    private function ambilLibur(): array
+    private function ambilLibur(int $tahun): array
     {
-        return $this->holidays ??= $this->muatLibur(now()->year);
+        return $this->holidays[$tahun] ??= $this->muatLibur($tahun);
     }
 
     private function muatLibur(int $tahun): array
