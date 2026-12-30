@@ -23,4 +23,13 @@ class LayoutMetaTest extends PublicEventTestCase
             ->assertOk()
             ->assertSee('name="viewport"', false);
     }
+
+    public function test_tabel_dashboard_bisa_digeser_di_layar_kecil(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($admin)->get(route('dashboard.index'))
+            ->assertOk()
+            ->assertSee('overflow-x-auto', false);
+    }
 }
