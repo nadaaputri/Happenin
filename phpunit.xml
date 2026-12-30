@@ -31,5 +31,8 @@
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <env name="HOLIDAY_API_URL" value="https://api-harilibur.vercel.app/api"/>
+        <env name="HOLIDAY_API_TIMEOUT" value="5"/>
+        <env name="HOLIDAY_API_CACHE_TTL" value="86400"/>
     </php>
 </phpunit>

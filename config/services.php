@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'harilibur' => [
+        'url' => env('HOLIDAY_API_URL', 'https://api-harilibur.vercel.app/api'),
+        'timeout' => (int) env('HOLIDAY_API_TIMEOUT', 5),
+        'cache_ttl' => (int) env('HOLIDAY_API_CACHE_TTL', 86400),
+    ],
+
 ];

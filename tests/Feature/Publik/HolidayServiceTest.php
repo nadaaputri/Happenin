@@ -108,4 +108,66 @@ class HolidayServiceTest extends TestCase
 
         $this->assertFalse((new HolidayService())->isHoliday('2026-06-02'));
     }
+
+    public function test_url_dan_timeout_api_mengikuti_konfigurasi(): void
+    {
+        config()->set('services.harilibur.url', 'https://mock-libur.test/custom-api');
+        config()->set('services.harilibur.timeout', 12);
+
+        $timeoutTerkirim = null;
+        Http::preventStrayRequests();
+        Http::fake([
+            'mock-libur.test/custom-api*' => function ($request, $options) use (&$timeoutTerkirim) {
+                $timeoutTerkirim = $options['timeout'] ?? null;
+
+                return Http::response($this->liburContoh());
+            },
+        ]);
+
+        $this->assertTrue((new HolidayService())->isHoliday('2027-01-19'));
+        $this->assertSame(12, $timeoutTerkirim);
+        Http::assertSent(fn ($request) => $request->url() === 'https://mock-libur.test/custom-api?year=2027');
+        Http::assertNotSent(fn ($request) => str_contains($request->url(), 'api-harilibur.vercel.app'));
+    }
+
+    public function test_durasi_cache_mengikuti_konfigurasi(): void
+    {
+        config()->set('services.harilibur.cache_ttl', 60);
+        $this->travelTo('2027-01-05 10:00:00');
+        Http::fake(['*' => Http::response($this->liburContoh())]);
+
+        $this->assertTrue((new HolidayService())->isHoliday('2027-01-19'));
+        Http::assertSentCount(1);
+
+        $this->travelTo('2027-01-05 10:00:30');
+        $this->assertTrue((new HolidayService())->isHoliday('2027-01-19'));
+        Http::assertSentCount(1);
+
+        $this->travelTo('2027-01-05 10:01:01');
+        $this->assertTrue((new HolidayService())->isHoliday('2027-01-19'));
+        Http::assertSentCount(2);
+    }
+
+    public function test_ganti_url_tidak_menggunakan_cache_dari_url_lama(): void
+    {
+        Http::preventStrayRequests();
+        Http::fake([
+            'mock-lama.test/api*' => Http::response([
+                ['holiday_date' => '2027-01-19', 'is_national_holiday' => true],
+            ]),
+            'mock-baru.test/api*' => Http::response([
+                ['holiday_date' => '2027-01-20', 'is_national_holiday' => true],
+            ]),
+        ]);
+
+        config()->set('services.harilibur.url', 'https://mock-lama.test/api');
+        $this->assertTrue((new HolidayService())->isHoliday('2027-01-19'));
+        $this->assertFalse((new HolidayService())->isHoliday('2027-01-20'));
+        Http::assertSentCount(1);
+
+        config()->set('services.harilibur.url', 'https://mock-baru.test/api');
+        $this->assertFalse((new HolidayService())->isHoliday('2027-01-19'));
+        $this->assertTrue((new HolidayService())->isHoliday('2027-01-20'));
+        Http::assertSentCount(2);
+    }
 }

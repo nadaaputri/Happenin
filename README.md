@@ -18,6 +18,18 @@ APP_LOCALE=id
 
 Setelah memperbarui `.env`, jalankan `php artisan config:clear` apabila cache konfigurasi sempat diaktifkan agar format tanggal (`translatedFormat`) dan zona waktu aplikasi berjalan sesuai.
 
+### API Hari Libur (`HolidayService`)
+
+Endpoint, batas waktu request (detik), dan durasi cache (detik) API hari libur dibaca dari `config/services.php` (kunci `harilibur`) dan dapat diubah lewat `.env` tanpa mengedit kode sumber:
+
+```dotenv
+HOLIDAY_API_URL=https://api-harilibur.vercel.app/api
+HOLIDAY_API_TIMEOUT=5
+HOLIDAY_API_CACHE_TTL=86400
+```
+
+Jika variabel tersebut belum ditambahkan di `.env` lokal, aplikasi otomatis menggunakan nilai default di atas.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
