@@ -2,8 +2,8 @@
     
     {{-- Gambar Event --}}
     <div class="relative h-48 bg-gray-200 overflow-hidden group">
-        @if($event->gambar)
-            <img src="{{ asset('img/' . $event->gambar) }}" 
+        @if($event->image_url)
+            <img src="{{ $event->image_url }}" 
                  alt="{{ $event->judul }}" 
                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
         @else

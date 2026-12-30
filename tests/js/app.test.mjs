@@ -34,7 +34,7 @@ test("escapeHtml meng-escape karakter HTML berbahaya dan aman untuk null/angka",
     assert.equal(escapeHtml(42), "42");
 });
 
-test("renderEventCard merender struktur lengkap untuk data normal dan fallback tanpa gambar/kategori", () => {
+test("renderEventCard merender struktur lengkap memakai image_url dan fallback tanpa gambar/kategori", () => {
     const longDesc = "A".repeat(120);
     const fullHtml = renderEventCard({
         id: 7,
@@ -42,13 +42,13 @@ test("renderEventCard merender struktur lengkap untuk data normal dan fallback t
         deskripsi: longDesc,
         tanggal_event: "2027-01-15",
         lokasi: "Gedung Sate",
-        gambar: "poster.jpg",
+        image_url: "http://localhost/img/poster.jpg",
         is_holiday: true,
         category: { nama: "Musik" },
     });
 
     assert.match(fullHtml, /<div class="event-card /);
-    assert.match(fullHtml, /<img src="\/img\/poster\.jpg" alt="Konser Bandung"/);
+    assert.match(fullHtml, /<img src="http:\/\/localhost\/img\/poster\.jpg" alt="Konser Bandung"/);
     assert.match(fullHtml, />Musik<\/span>/);
     assert.match(fullHtml, /15 Januari 2027/);
     assert.match(fullHtml, />Hari Libur<\/span>/);
@@ -64,7 +64,7 @@ test("renderEventCard merender struktur lengkap untuk data normal dan fallback t
         deskripsi: "",
         tanggal_event: "2027-01-18",
         lokasi: "Dago",
-        gambar: null,
+        image_url: null,
         is_holiday: false,
         category: null,
     });
@@ -75,14 +75,14 @@ test("renderEventCard merender struktur lengkap untuk data normal dan fallback t
     assert.match(minimalHtml, /href="\/event\/8"/);
 });
 
-test("renderEventCard meng-escape payload XSS di seluruh field dinamis dan menjaga prefix URL aman", () => {
+test("renderEventCard meng-escape payload XSS dan menolak skema image_url berbahaya", () => {
     const html = renderEventCard({
         id: `9" onclick="alert(4)`,
         judul: `<img src=x onerror="alert('xss')">`,
         deskripsi: `<script>alert(1)</script>`,
         tanggal_event: "2027-01-15",
         lokasi: `Bandung" onclick="alert(2)`,
-        gambar: `javascript:alert(3)" onerror="alert(3)`,
+        image_url: `http://localhost/img/a.jpg" onerror="alert(3)`,
         is_holiday: false,
         category: { nama: `<b>Musik</b>` },
     });
@@ -90,14 +90,29 @@ test("renderEventCard meng-escape payload XSS di seluruh field dinamis dan menja
     assert.doesNotMatch(html, /<script>/i);
     assert.doesNotMatch(html, /onerror="alert/);
     assert.doesNotMatch(html, /onclick="alert/);
-    assert.match(html, /src="\/img\/javascript:alert\(3\)&quot; onerror=&quot;alert\(3\)"/);
+    assert.match(html, /src="http:\/\/localhost\/img\/a\.jpg&quot; onerror=&quot;alert\(3\)"/);
     assert.match(html, /href="\/event\/9&quot; onclick=&quot;alert\(4\)"/);
     assert.match(html, /&lt;img src=x onerror=&quot;alert\(&#39;xss&#39;\)&quot;&gt;/);
     assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
     assert.match(html, /&lt;b&gt;Musik&lt;\/b&gt;/);
+
+    for (const badUrl of ["javascript:alert(1)", "data:image/svg+xml,<svg>", "//evil.example/x.jpg"]) {
+        const blocked = renderEventCard({
+            id: 10,
+            judul: "Event",
+            deskripsi: "",
+            tanggal_event: "2027-01-15",
+            lokasi: "Bandung",
+            image_url: badUrl,
+            is_holiday: false,
+            category: null,
+        });
+        assert.doesNotMatch(blocked, /<img /);
+        assert.match(blocked, /🖼️/);
+    }
 });
 
-test("renderAdminRow merender struktur 7 kolom lengkap untuk data normal dengan dan tanpa gambar", () => {
+test("renderAdminRow merender struktur 7 kolom lengkap memakai image_url dan fallback No Image", () => {
     const withImage = renderAdminRow(
         {
             id: 4,
@@ -105,14 +120,14 @@ test("renderAdminRow merender struktur 7 kolom lengkap untuk data normal dengan 
             deskripsi: "Kopi khas Jabar",
             tanggal_event: "2027-02-10",
             lokasi: "Gasibu",
-            gambar: "kopi.png",
+            image_url: "http://localhost/img/kopi.png",
             category: { nama: "Kuliner" },
         },
         "tok456"
     );
 
     assert.equal((withImage.match(/<td\b/g) || []).length, 7);
-    assert.match(withImage, /<img src="\/img\/kopi\.png" alt="Festival Kopi" class="w-24 h-24 object-cover">/);
+    assert.match(withImage, /<img src="http:\/\/localhost\/img\/kopi\.png" alt="Festival Kopi" class="w-24 h-24 object-cover">/);
     assert.match(withImage, /<td class="p-3">Festival Kopi<\/td>/);
     assert.match(withImage, /Kopi khas Jabar/);
     assert.match(withImage, /<td class="p-3 text-center">Kuliner<\/td>/);
@@ -132,7 +147,7 @@ test("renderAdminRow merender struktur 7 kolom lengkap untuk data normal dengan 
             deskripsi: "Karya lokal",
             tanggal_event: "2027-02-01",
             lokasi: "Braga",
-            gambar: null,
+            image_url: null,
             category: null,
         },
         "tok123"
@@ -143,7 +158,7 @@ test("renderAdminRow merender struktur 7 kolom lengkap untuk data normal dengan 
     assert.match(withoutImage, /<td class="p-3 text-center">-<\/td>/);
 });
 
-test("renderAdminRow meng-escape payload XSS di teks dan atribut src, href, action, serta _token", () => {
+test("renderAdminRow meng-escape payload XSS di teks dan atribut serta menolak skema image_url berbahaya", () => {
     const xssHtml = renderAdminRow(
         {
             id: `6" onclick="alert(1)`,
@@ -151,7 +166,7 @@ test("renderAdminRow meng-escape payload XSS di teks dan atribut src, href, acti
             deskripsi: `<svg onload=alert(1)>`,
             tanggal_event: `2027-02-01<script>`,
             lokasi: `<b>Lokasi</b>`,
-            gambar: `javascript:alert(2)" onerror="alert(2)`,
+            image_url: `http://localhost/img/b.jpg" onerror="alert(2)`,
             category: { nama: `<img src=x onerror=alert(1)>` },
         },
         `" autofocus onfocus="alert(1)`
@@ -162,12 +177,27 @@ test("renderAdminRow meng-escape payload XSS di teks dan atribut src, href, acti
     assert.doesNotMatch(xssHtml, /onerror="alert/);
     assert.doesNotMatch(xssHtml, /onclick="alert/);
     assert.doesNotMatch(xssHtml, /onfocus="alert/);
-    assert.match(xssHtml, /src="\/img\/javascript:alert\(2\)&quot; onerror=&quot;alert\(2\)"/);
+    assert.match(xssHtml, /src="http:\/\/localhost\/img\/b\.jpg&quot; onerror=&quot;alert\(2\)"/);
     assert.match(xssHtml, /href="\/dashboard\/6&quot; onclick=&quot;alert\(1\)\/edit"/);
     assert.match(xssHtml, /action="\/dashboard\/6&quot; onclick=&quot;alert\(1\)"/);
     assert.match(xssHtml, /value="&quot; autofocus onfocus=&quot;alert\(1\)"/);
     assert.match(xssHtml, /&lt;script&gt;steal\(\)&lt;\/script&gt;/);
     assert.match(xssHtml, /&lt;svg onload=alert\(1\)&gt;/);
+
+    const jsSchemeRow = renderAdminRow(
+        {
+            id: 11,
+            judul: "Event",
+            deskripsi: "",
+            tanggal_event: "2027-02-01",
+            lokasi: "Bandung",
+            image_url: "javascript:alert(1)",
+            category: null,
+        },
+        "tok"
+    );
+    assert.doesNotMatch(jsSchemeRow, /<img /);
+    assert.match(jsSchemeRow, /No Image/);
 });
 
 test("fetchEvents dan fetchAdminEvents meng-escape keyword saat hasil kosong", async () => {
