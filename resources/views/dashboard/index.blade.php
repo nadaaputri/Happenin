@@ -25,7 +25,7 @@
     
        </form>
 
-       <div class="flex justify-between items-center mb-6">
+       <div class="flex flex-wrap justify-between items-center gap-3 px-4 sm:px-0 mb-6">
         <h1 class="text-2xl font-bold">Daftar Event</h1>
     
         <div class="flex items-center gap-3">
@@ -42,7 +42,7 @@
     </div>
     
 
-    <div class="bg-white shadow rounded-lg overflow-hidden">
+    <div class="bg-white shadow rounded-lg overflow-x-auto">
         <table class="w-full text-sm">
             <thead class="bg-gray-100">
                 <tr>
@@ -59,8 +59,8 @@
                 @forelse ($events as $event)
                 <tr class="border-t">
                     <td class="p-3">
-                        @if($event->gambar)
-                            <img src="{{ asset('img/' . $event->gambar) }}" alt="{{ $event->judul }}" class="w-24 h-24 object-cover">
+                        @if($event->image_url)
+                            <img src="{{ $event->image_url }}" alt="{{ $event->judul }}" class="w-24 h-24 object-cover">
                         @else
                             <span class="text-gray-400">No Image</span>
                         @endif

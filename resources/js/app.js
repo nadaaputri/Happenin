@@ -9,7 +9,16 @@ const HTML_ESCAPE_MAP = {
 };
 
 export function escapeHtml(value) {
-    return String(value ?? "").replace(/[&<>"']/g, (char) => HTML_ESCAPE_MAP[char]);
+    return String(value ?? "").replace(
+        /[&<>"']/g,
+        (char) => HTML_ESCAPE_MAP[char],
+    );
+}
+
+function safeImageUrl(url) {
+    if (typeof url !== "string") return "";
+    const trimmed = url.trim();
+    return /^(https?:\/\/|\/(?!\/))/i.test(trimmed) ? escapeHtml(trimmed) : "";
 }
 
 export function renderEventCard(event) {
@@ -21,8 +30,8 @@ export function renderEventCard(event) {
     });
 
     const safeTitle = escapeHtml(event.judul);
-    const imgUrl = event.gambar ? escapeHtml(`/img/${event.gambar}`) : "";
-    const imgDisplay = event.gambar
+    const imgUrl = safeImageUrl(event.image_url);
+    const imgDisplay = imgUrl
         ? `<img src="${imgUrl}" alt="${safeTitle}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">`
         : `<div class="w-full h-full flex items-center justify-center bg-gray-100 text-gray-400"><span class="text-4xl">🖼️</span></div>`;
 
@@ -35,7 +44,7 @@ export function renderEventCard(event) {
         : '<span class="text-xs px-2 py-1 rounded bg-green-100 text-green-600 font-semibold">Hari Kerja</span>';
 
     const deskripsi = escapeHtml(
-        event.deskripsi ? event.deskripsi.substring(0, 100) : ""
+        event.deskripsi ? event.deskripsi.substring(0, 100) : "",
     );
 
     return `
@@ -74,8 +83,8 @@ export function renderEventCard(event) {
 
 export function renderAdminRow(event, csrfToken) {
     const safeTitle = escapeHtml(event.judul);
-    const imgUrl = event.gambar ? escapeHtml(`/img/${event.gambar}`) : "";
-    const imgDisplay = event.gambar
+    const imgUrl = safeImageUrl(event.image_url);
+    const imgDisplay = imgUrl
         ? `<img src="${imgUrl}" alt="${safeTitle}" class="w-24 h-24 object-cover">`
         : `<span class="text-gray-400">No Image</span>`;
 
@@ -122,43 +131,45 @@ export function renderAdminRow(event, csrfToken) {
 
 //Script Live Search untuk Landing Page
 document.addEventListener("DOMContentLoaded", function () {
-    const searchInput = document.getElementById("search-input");
+    const searchInputs = document.querySelectorAll(".js-search-input");
     const eventsContainer = document.getElementById("events-container");
     const paginationContainer = document.getElementById("pagination-container");
 
-    if (!searchInput || !eventsContainer) return;
+    if (!searchInputs.length || !eventsContainer) return;
 
     const originalContent = eventsContainer.innerHTML;
     let timeout = null;
 
-    searchInput.addEventListener("keyup", function () {
-        const keyword = this.value;
+    searchInputs.forEach((searchInput) => {
+        searchInput.addEventListener("keyup", function () {
+            const keyword = this.value;
 
-        clearTimeout(timeout);
+            clearTimeout(timeout);
 
-        if (keyword.length === 0) {
-            eventsContainer.innerHTML = originalContent;
-            if (paginationContainer)
-                paginationContainer.style.display = "block";
-            return;
-        }
-
-        if (keyword.length > 0) {
-            // Scroll otomatis ke daftar event saat mulai mengetik
-            const eventsList = document.getElementById("events-list");
-            if (eventsList) {
-                const navHeight = 80;
-                const top =
-                    eventsList.getBoundingClientRect().top +
-                    window.pageYOffset -
-                    navHeight;
-                window.scrollTo({ top, behavior: "smooth" });
+            if (keyword.length === 0) {
+                eventsContainer.innerHTML = originalContent;
+                if (paginationContainer)
+                    paginationContainer.style.display = "block";
+                return;
             }
-        }
 
-        timeout = setTimeout(() => {
-            fetchEvents(keyword);
-        }, 500);
+            if (keyword.length > 0) {
+                // Scroll otomatis ke daftar event saat mulai mengetik
+                const eventsList = document.getElementById("events-list");
+                if (eventsList) {
+                    const navHeight = 80;
+                    const top =
+                        eventsList.getBoundingClientRect().top +
+                        window.pageYOffset -
+                        navHeight;
+                    window.scrollTo({ top, behavior: "smooth" });
+                }
+            }
+
+            timeout = setTimeout(() => {
+                fetchEvents(keyword);
+            }, 500);
+        });
     });
 
     function fetchEvents(keyword) {
@@ -234,7 +245,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 dashboardTableBody.innerHTML =
                     data.length > 0
-                        ? data.map((event) => renderAdminRow(event, csrfToken)).join("")
+                        ? data
+                              .map((event) => renderAdminRow(event, csrfToken))
+                              .join("")
                         : `
                     <tr class="border-t">
                         <td colspan="7" class="p-3 text-center text-gray-500">

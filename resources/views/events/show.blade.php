@@ -18,8 +18,8 @@
 
                 {{-- 1. GAMBAR --}}
                 <div class="lg:col-span-1 bg-gray-100 relative h-64 lg:h-auto">
-                    @if($event->gambar)
-                        <img src="{{ asset('img/' . $event->gambar) }}" 
+                    @if($event->image_url)
+                        <img src="{{ $event->image_url }}" 
                              alt="{{ $event->judul }}" 
                              class="w-full h-full object-cover absolute inset-0">
                     @else
