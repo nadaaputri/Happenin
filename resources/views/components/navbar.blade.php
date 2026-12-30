@@ -8,9 +8,9 @@
         </a>
 
         <!-- 2. SEARCH FORM -->
-        <form class="hidden md:flex items-center bg-gray-200 rounded-full px-4 py-1.5 grow max-w-md mx-8 group border border-transparent focus-within:border-indigo-300 focus-within:bg-white transition-all" action="/events" method="GET">
+        <form class="hidden md:flex items-center bg-gray-200 rounded-full px-4 py-1.5 grow max-w-md mx-8 group border border-transparent focus-within:border-indigo-300 focus-within:bg-white transition-all" action="{{ route('home') }}" method="GET">
             <span class="text-gray-400">🔍</span>
-            <input type="text" id="search-input" name="search" placeholder="Cari event seru..." class="bg-transparent border-none focus:ring-0 focus:outline-none text-sm w-full ml-2">
+            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari event seru..." class="js-search-input bg-transparent border-none focus:ring-0 focus:outline-none text-sm w-full ml-2">
         </form>
 
         <!-- 3. NAV MENU & AUTH -->
@@ -83,8 +83,8 @@
 
     <!-- MOBILE MENU -->
     <div x-show="mobileMenu" x-transition class="lg:hidden bg-white border-t border-gray-100 px-4 py-4 space-y-3">
-        <form class="flex items-center bg-gray-100 rounded-lg px-3 py-2" action="/events" method="GET">
-            <input type="text" name="search" placeholder="Cari event..." class="bg-transparent border-none focus:ring-0 text-sm w-full">
+        <form class="flex items-center bg-gray-100 rounded-lg px-3 py-2" action="{{ route('home') }}" method="GET">
+            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari event..." class="js-search-input bg-transparent border-none focus:ring-0 text-sm w-full">
         </form>
         <div class="flex flex-col space-y-2">
             <a href="{{ route('home') }}#hero-banner" @click="mobileMenu = false" class="py-2 text-gray-600 hover:text-indigo-600 font-medium">Beranda</a>
