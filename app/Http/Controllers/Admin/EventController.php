@@ -8,7 +8,6 @@ use Illuminate\Http\UploadedFile;
 use App\Models\Event;
 use App\Models\Category;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\File;
 use Barryvdh\DomPDF\Facade\Pdf;
 
