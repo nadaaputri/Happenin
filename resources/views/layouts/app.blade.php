@@ -24,25 +24,7 @@
     @include('components.footer')
 
     <script src="//unpkg.com/alpinejs" defer></script>
-    @yield('scripts')
-    <script>
-        var swiper = new Swiper(".mySwiper", {
-            loop: true,
-            autoplay: {
-                delay: 3500,
-                disableOnInteraction: false, 
-            },
-            pagination: {
-                el: ".swiper-pagination",
-                clickable: true,
-            },
-            navigation: {
-                nextEl: ".swiper-button-next",
-                prevEl: ".swiper-button-prev",
-            },
-        });
-    </script>
-    
+    @yield('scripts')   
 
 </body>
 </html>
