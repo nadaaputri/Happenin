@@ -80,4 +80,32 @@ class HolidayServiceTest extends TestCase
         $this->assertFalse($service->isHoliday('2027-01-20'));
         Http::assertSentCount(2);
     }
+
+    public function test_tanggal_api_tanpa_nol_di_depan_tetap_dikenali(): void
+    {
+        Http::fake([
+            '*' => Http::response([
+                ['holiday_date' => '2026-06-1', 'is_national_holiday' => true],
+            ])
+        ]);
+        $service = new HolidayService();
+
+        $this->assertTrue($service->isHoliday('2026-06-01'));
+        $this->assertFalse($service->isHoliday('2026-06-02'));
+        $this->assertFalse($service->isHoliday('2026-06-10'));
+    }
+
+    public function test_tanggal_api_kosong_atau_rusak_diabaikan(): void
+    {
+        $this->travelTo('2026-06-02');
+        Http::fake([
+            '*' => Http::response([
+                ['holiday_date' => null, 'is_national_holiday' => true],
+                ['holiday_date' => '', 'is_national_holiday' => true],
+                ['holiday_date' => 'bukan tanggal', 'is_national_holiday' => true],
+            ])
+        ]);
+
+        $this->assertFalse((new HolidayService())->isHoliday('2026-06-02'));
+    }
 }
