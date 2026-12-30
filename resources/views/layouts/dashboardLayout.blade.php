@@ -24,7 +24,7 @@
                 <div class="flex items-center gap-1 lg:gap-4">
                     <a href="{{ route('dashboard.index') }}"
                         class="flex items-center min-h-11 lg:min-h-0 whitespace-nowrap px-2 lg:px-3 py-2 rounded-md text-xs lg:text-sm font-medium transition duration-150 ease-in-out
-                        {{ request()->routeIs('dashboard') ? 'bg-indigo-800 text-white' : 'text-indigo-200 hover:text-white hover:bg-indigo-900' }}">
+                        {{ request()->routeIs('dashboard.index') ? 'bg-indigo-800 text-white' : 'text-indigo-200 hover:text-white hover:bg-indigo-900' }}">
                         Dashboard
                     </a>
                     <a href="{{ route('home') }}"
@@ -34,7 +34,7 @@
                     </a>
                     <a href="{{ route('dashboard.users.index') }}"
                         class="flex items-center min-h-11 lg:min-h-0 whitespace-nowrap px-2 lg:px-3 py-2 rounded-md text-xs lg:text-sm font-medium transition duration-150 ease-in-out
-                        {{ request()->routeIs('users.index') ? 'bg-indigo-800 text-white' : 'text-indigo-200 hover:text-white hover:bg-indigo-900' }}">
+                        {{ request()->routeIs('dashboard.users.index') ? 'bg-indigo-800 text-white' : 'text-indigo-200 hover:text-white hover:bg-indigo-900' }}">
                         Kelola User
                     </a>
                     <form method="POST" action="{{ route('logout') }}">
