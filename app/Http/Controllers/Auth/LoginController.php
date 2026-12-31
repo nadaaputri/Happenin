@@ -12,6 +12,7 @@ class LoginController extends Controller
     {
         return view('auth.login');
     }
+
     public function login(Request $request)
     {
         $request->validate([
@@ -42,8 +43,7 @@ class LoginController extends Controller
     public function logout()
     {
         Auth::logout();
+
         return redirect('/')->with('success', 'Kamu sudah logout');
     }
 }
-
-

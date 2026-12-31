@@ -14,6 +14,7 @@ class EventImageUrlTest extends TestCase
     use RefreshDatabase;
 
     private User $admin;
+
     private Category $category;
 
     protected function setUp(): void
@@ -55,21 +56,21 @@ class EventImageUrlTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('src="' . $expectedUrl . '"', false);
+            ->assertSee('src="'.$expectedUrl.'"', false);
 
         $this->get(route('events.show', $event->id))
             ->assertOk()
-            ->assertSee('src="' . $expectedUrl . '"', false);
+            ->assertSee('src="'.$expectedUrl.'"', false);
 
         $this->actingAs($this->admin)
             ->get(route('dashboard.index'))
             ->assertOk()
-            ->assertSee('src="' . $expectedUrl . '"', false);
+            ->assertSee('src="'.$expectedUrl.'"', false);
 
         $this->actingAs($this->admin)
             ->get(route('dashboard.edit', $event->id))
             ->assertOk()
-            ->assertSee('src="' . $expectedUrl . '"', false);
+            ->assertSee('src="'.$expectedUrl.'"', false);
 
         $this->getJson('/ajax/search?keyword=Konser')
             ->assertOk()

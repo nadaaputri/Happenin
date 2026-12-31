@@ -20,7 +20,7 @@ class DashboardActiveMenuTest extends TestCase
 
     private function kelasMenu(string $html, string $href): string
     {
-        $dom = new DOMDocument();
+        $dom = new DOMDocument;
         $dom->loadHTML($html, LIBXML_NOERROR);
         $xpath = new DOMXPath($dom);
 

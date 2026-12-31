@@ -16,7 +16,7 @@ class EventSearchTest extends TestCase
     public function test_home_search_filters_events_by_judul(): void
     {
         Http::fake([
-        '*' => Http::response([], 200),
+            '*' => Http::response([], 200),
         ]);
 
         $user = User::factory()->create();

@@ -2,16 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-
 use App\Models\Event;
 use App\Services\HolidayService;
+use Illuminate\Http\Request;
 
 class SearchController extends Controller
 {
-    public function __construct(private HolidayService $holidayService)
-    {
-    }
+    public function __construct(private HolidayService $holidayService) {}
 
     // Method untuk Admin
     public function searchAdmin(Request $request)
@@ -20,6 +17,7 @@ class SearchController extends Controller
         $events = Event::with('category')
             ->where('judul', 'LIKE', "%{$query}%")
             ->get();
+
         return response()->json($events);
     }
 
@@ -35,7 +33,7 @@ class SearchController extends Controller
 
         // Tambahkan logic is_holiday
         $events->transform(
-            fn($event) => $this->holidayService->tandaiLibur($event)
+            fn ($event) => $this->holidayService->tandaiLibur($event)
         );
 
         return response()->json($events);

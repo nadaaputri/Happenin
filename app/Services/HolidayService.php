@@ -4,8 +4,8 @@ namespace App\Services;
 
 use App\Models\Event;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
 
 class HolidayService
 {
@@ -39,7 +39,7 @@ class HolidayService
 
     private function normalisasiTanggal(mixed $tanggal): ?string
     {
-        if (!is_string($tanggal) || trim($tanggal) === '') {
+        if (! is_string($tanggal) || trim($tanggal) === '') {
             return null;
         }
 
@@ -62,7 +62,7 @@ class HolidayService
             return [];
         }
 
-        $kunci = 'hari_libur_' . md5($url) . "_{$tahun}";
+        $kunci = 'hari_libur_'.md5($url)."_{$tahun}";
 
         try {
             if ($tersimpan = Cache::get($kunci)) {
