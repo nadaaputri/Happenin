@@ -13,6 +13,7 @@ class UserRoleController extends Controller
     public function index()
     {
         $users = User::latest()->get();
+
         return view('dashboard.users.index', compact('users'));
     }
 

@@ -3,16 +3,14 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use App\Models\Event;
 use App\Models\Category;
+use App\Models\Event;
 use App\Services\HolidayService;
+use Illuminate\Http\Request;
 
 class EventController extends Controller
 {
-    public function __construct(private HolidayService $holidayService)
-    {
-    }
+    public function __construct(private HolidayService $holidayService) {}
 
     public function show($id)
     {
@@ -21,7 +19,6 @@ class EventController extends Controller
 
         return view('events.show', compact('event'));
     }
-
 
     public function index(Request $request)
     {
@@ -36,12 +33,12 @@ class EventController extends Controller
             }
         }
         if ($request->filled('search')) {
-            $query->where('judul', 'like', '%' . $request->search . '%');
+            $query->where('judul', 'like', '%'.$request->search.'%');
         }
         $events = $query->paginate(9)->appends($request->query());
 
         $events->getCollection()->transform(
-            fn($event) => $this->holidayService->tandaiLibur($event)
+            fn ($event) => $this->holidayService->tandaiLibur($event)
         );
 
         return view('landing.index', compact('events', 'categories'));
@@ -58,7 +55,7 @@ class EventController extends Controller
             ->paginate(6);
 
         $events->getCollection()->transform(
-            fn($event) => $this->holidayService->tandaiLibur($event)
+            fn ($event) => $this->holidayService->tandaiLibur($event)
         );
         $events->appends(['category' => $slug]);
 

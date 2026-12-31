@@ -4,25 +4,26 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\EventRequest;
-use Illuminate\Http\UploadedFile;
-use App\Models\Event;
 use App\Models\Category;
+use App\Models\Event;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
-use Barryvdh\DomPDF\Facade\Pdf;
-
 
 class EventController extends Controller
 {
     public function index()
     {
         $events = Event::with('category', 'user')->latest()->paginate(9);
+
         return view('dashboard.index', compact('events'));
     }
 
     public function create()
     {
         $categories = Category::all();
+
         return view('dashboard.create', compact('categories'));
     }
 
@@ -33,13 +34,13 @@ class EventController extends Controller
             : null;
 
         Event::create([
-            'user_id'       => Auth::id(),
-            'category_id'   => $request->category_id,
-            'judul'         => $request->judul,
-            'deskripsi'     => $request->deskripsi,
+            'user_id' => Auth::id(),
+            'category_id' => $request->category_id,
+            'judul' => $request->judul,
+            'deskripsi' => $request->deskripsi,
             'tanggal_event' => $request->tanggal_event,
-            'lokasi'        => $request->lokasi,
-            'gambar'        => $gambarPath,
+            'lokasi' => $request->lokasi,
+            'gambar' => $gambarPath,
         ]);
 
         return redirect()->route('dashboard.index')->with('success', 'Event berhasil ditambahkan');
@@ -49,6 +50,7 @@ class EventController extends Controller
     {
         $event = Event::findOrFail($id);
         $categories = Category::all();
+
         return view('dashboard.edit', compact('event', 'categories'));
     }
 
@@ -62,11 +64,11 @@ class EventController extends Controller
         }
 
         $event->update([
-            'judul'         => $request->judul,
-            'deskripsi'     => $request->deskripsi,
+            'judul' => $request->judul,
+            'deskripsi' => $request->deskripsi,
             'tanggal_event' => $request->tanggal_event,
-            'lokasi'        => $request->lokasi,
-            'category_id'   => $request->category_id,
+            'lokasi' => $request->lokasi,
+            'category_id' => $request->category_id,
         ]);
 
         return redirect()->route('dashboard.index')->with('success', 'Event berhasil diperbarui');
@@ -87,14 +89,14 @@ class EventController extends Controller
 
         $pdf = Pdf::loadView('events.events-report', compact('events'));
         $pdf->setPaper('a4', 'landscape');
-        $fileName = 'laporan-events-' . date('Y-m-d') . '.pdf';
+        $fileName = 'laporan-events-'.date('Y-m-d').'.pdf';
 
         return $pdf->download($fileName);
     }
 
     private function simpanGambar(UploadedFile $file): string
     {
-        $filename = time() . '_' . $file->getClientOriginalName();
+        $filename = time().'_'.$file->getClientOriginalName();
         $file->move(public_path('img'), $filename);
 
         return $filename;
@@ -106,10 +108,9 @@ class EventController extends Controller
             return;
         }
 
-        $path = public_path('img/' . $gambar);
+        $path = public_path('img/'.$gambar);
         if (File::exists($path)) {
             File::delete($path);
         }
     }
-
 }

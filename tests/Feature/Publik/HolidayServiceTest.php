@@ -13,9 +13,9 @@ class HolidayServiceTest extends TestCase
         Http::fake([
             '*' => Http::response([
                 ['holiday_date' => '2027-01-19', 'is_national_holiday' => true],
-            ])
+            ]),
         ]);
-        $service = new HolidayService();
+        $service = new HolidayService;
 
         $this->assertTrue($service->isHoliday('2027-01-19'));
         $this->assertFalse($service->isHoliday('2027-01-20'));
@@ -26,7 +26,7 @@ class HolidayServiceTest extends TestCase
     {
         Http::fake(['*' => Http::response([['holiday_name' => 'Tanpa tanggal']])]);
 
-        $this->assertFalse((new HolidayService())->isHoliday('2027-01-19'));
+        $this->assertFalse((new HolidayService)->isHoliday('2027-01-19'));
     }
 
     private function liburContoh(): array
@@ -40,12 +40,12 @@ class HolidayServiceTest extends TestCase
         Http::fake(['*' => Http::response($this->liburContoh())]);
 
         for ($i = 0; $i < 10; $i++) {
-            $this->assertTrue((new HolidayService())->isHoliday('2027-01-19'));
+            $this->assertTrue((new HolidayService)->isHoliday('2027-01-19'));
         }
         Http::assertSentCount(1);
 
         $this->travelTo('2027-01-06 01:00');
-        (new HolidayService())->isHoliday('2027-01-19');
+        (new HolidayService)->isHoliday('2027-01-19');
         Http::assertSentCount(2);
     }
 
@@ -55,12 +55,12 @@ class HolidayServiceTest extends TestCase
             '*' => Http::sequence()
                 ->pushStatus(500)
                 ->push([])
-                ->push($this->liburContoh())
+                ->push($this->liburContoh()),
         ]);
 
-        $this->assertFalse((new HolidayService())->isHoliday('2027-01-19'));
-        $this->assertFalse((new HolidayService())->isHoliday('2027-01-19'));
-        $this->assertTrue((new HolidayService())->isHoliday('2027-01-19'));
+        $this->assertFalse((new HolidayService)->isHoliday('2027-01-19'));
+        $this->assertFalse((new HolidayService)->isHoliday('2027-01-19'));
+        $this->assertTrue((new HolidayService)->isHoliday('2027-01-19'));
         Http::assertSentCount(3);
     }
 
@@ -73,7 +73,7 @@ class HolidayServiceTest extends TestCase
             ]),
             '*year=2027' => Http::response($this->liburContoh()),
         ]);
-        $service = new HolidayService();
+        $service = new HolidayService;
 
         $this->assertTrue($service->isHoliday('2027-01-19'));
         $this->assertTrue($service->isHoliday('2026-12-25'));
@@ -86,9 +86,9 @@ class HolidayServiceTest extends TestCase
         Http::fake([
             '*' => Http::response([
                 ['holiday_date' => '2026-06-1', 'is_national_holiday' => true],
-            ])
+            ]),
         ]);
-        $service = new HolidayService();
+        $service = new HolidayService;
 
         $this->assertTrue($service->isHoliday('2026-06-01'));
         $this->assertFalse($service->isHoliday('2026-06-02'));
@@ -103,10 +103,10 @@ class HolidayServiceTest extends TestCase
                 ['holiday_date' => null, 'is_national_holiday' => true],
                 ['holiday_date' => '', 'is_national_holiday' => true],
                 ['holiday_date' => 'bukan tanggal', 'is_national_holiday' => true],
-            ])
+            ]),
         ]);
 
-        $this->assertFalse((new HolidayService())->isHoliday('2026-06-02'));
+        $this->assertFalse((new HolidayService)->isHoliday('2026-06-02'));
     }
 
     public function test_url_dan_timeout_api_mengikuti_konfigurasi(): void
@@ -124,7 +124,7 @@ class HolidayServiceTest extends TestCase
             },
         ]);
 
-        $this->assertTrue((new HolidayService())->isHoliday('2027-01-19'));
+        $this->assertTrue((new HolidayService)->isHoliday('2027-01-19'));
         $this->assertSame(12, $timeoutTerkirim);
         Http::assertSent(fn ($request) => $request->url() === 'https://mock-libur.test/custom-api?year=2027');
         Http::assertNotSent(fn ($request) => str_contains($request->url(), 'api-harilibur.vercel.app'));
@@ -136,15 +136,15 @@ class HolidayServiceTest extends TestCase
         $this->travelTo('2027-01-05 10:00:00');
         Http::fake(['*' => Http::response($this->liburContoh())]);
 
-        $this->assertTrue((new HolidayService())->isHoliday('2027-01-19'));
+        $this->assertTrue((new HolidayService)->isHoliday('2027-01-19'));
         Http::assertSentCount(1);
 
         $this->travelTo('2027-01-05 10:00:30');
-        $this->assertTrue((new HolidayService())->isHoliday('2027-01-19'));
+        $this->assertTrue((new HolidayService)->isHoliday('2027-01-19'));
         Http::assertSentCount(1);
 
         $this->travelTo('2027-01-05 10:01:01');
-        $this->assertTrue((new HolidayService())->isHoliday('2027-01-19'));
+        $this->assertTrue((new HolidayService)->isHoliday('2027-01-19'));
         Http::assertSentCount(2);
     }
 
@@ -161,13 +161,13 @@ class HolidayServiceTest extends TestCase
         ]);
 
         config()->set('services.harilibur.url', 'https://mock-lama.test/api');
-        $this->assertTrue((new HolidayService())->isHoliday('2027-01-19'));
-        $this->assertFalse((new HolidayService())->isHoliday('2027-01-20'));
+        $this->assertTrue((new HolidayService)->isHoliday('2027-01-19'));
+        $this->assertFalse((new HolidayService)->isHoliday('2027-01-20'));
         Http::assertSentCount(1);
 
         config()->set('services.harilibur.url', 'https://mock-baru.test/api');
-        $this->assertFalse((new HolidayService())->isHoliday('2027-01-19'));
-        $this->assertTrue((new HolidayService())->isHoliday('2027-01-20'));
+        $this->assertFalse((new HolidayService)->isHoliday('2027-01-19'));
+        $this->assertTrue((new HolidayService)->isHoliday('2027-01-20'));
         Http::assertSentCount(2);
     }
 }

@@ -2,7 +2,9 @@
 
 namespace Tests\Feature\Admin;
 
-use App\Models\{Category, Event, User};
+use App\Models\Category;
+use App\Models\Event;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
 use Tests\TestCase;
@@ -12,7 +14,9 @@ abstract class AdminEventTestCase extends TestCase
     use RefreshDatabase;
 
     protected User $admin;
+
     protected Category $category;
+
     private string $publicDir;
 
     protected function setUp(): void

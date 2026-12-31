@@ -2,10 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-
-
+use Illuminate\Database\Eloquent\Model;
 
 class Event extends Model
 {
@@ -20,10 +18,9 @@ class Event extends Model
         'lokasi',
         'gambar',
     ];
-    
+
     protected $with = ['category'];
 
-    
     public function category()
     {
         return $this->belongsTo(Category::class);
@@ -35,12 +32,13 @@ class Event extends Model
     }
 
     protected $appends = ['image_url'];
+
     public function getImageUrlAttribute()
     {
         if ($this->gambar) {
-            return asset('img/' . $this->gambar);
+            return asset('img/'.$this->gambar);
         }
-        return null; 
-    }
 
+        return null;
+    }
 }

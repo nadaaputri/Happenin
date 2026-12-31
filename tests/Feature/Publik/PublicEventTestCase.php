@@ -2,7 +2,9 @@
 
 namespace Tests\Feature\Publik;
 
-use App\Models\{Category, Event, User};
+use App\Models\Category;
+use App\Models\Event;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
@@ -12,6 +14,7 @@ abstract class PublicEventTestCase extends TestCase
     use RefreshDatabase;
 
     protected User $user;
+
     protected Category $musik;
 
     protected function setUp(): void
